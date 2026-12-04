@@ -6,4 +6,5 @@ export default defineConfig({
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   markdown: { shikiConfig: { theme: 'github-light' } },
+  vite: { server: { watch: { ignored: ['**/.qa/**'] } } },
 });
