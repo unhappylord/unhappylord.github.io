@@ -1,0 +1,82 @@
+# 不怡大人的个人网站
+
+学习笔记与生活记录。使用 Astro 和 Markdown 构建，发布目标为 https://unhappylord.github.io/ 。
+
+## 本地预览
+
+安装 Node.js 24 LTS 后，在项目目录运行：
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+打开终端提示的本地网址。修改文章和样式会自动刷新。检查和生成正式网页：
+
+```powershell
+npm.cmd run check
+npm.cmd run build
+npm.cmd run preview
+```
+
+## 发布到 GitHub Pages
+
+1. 在 GitHub 的 `unhappylord` 账号下创建公开仓库 `unhappylord.github.io`。
+2. 上传本项目源码，包括 `.github/workflows/deploy.yml` 和 `package-lock.json`。不要上传 `node_modules`、`dist` 或 `.env`。
+3. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+4. 提交到 `main` 分支，等待 Actions 中的部署流程成功。
+5. 访问 https://unhappylord.github.io/ 。
+
+已提供自动部署工作流，不需要申请或填写部署 Token。首次连接 GitHub 的本地推送，仍需要通过 GitHub 的正常登录授权。
+
+## 写一篇新文章
+
+```powershell
+npm.cmd run new:post -- my-first-note "我的第一篇学习笔记" "学习笔记"
+```
+
+生活记录则把分类改为 `生活记录`。命令会创建 `src/content/posts/my-first-note.md`，同名文件不会被覆盖。
+
+```yaml
+---
+title: "我的第一篇学习笔记"
+description: "一句话简介。"
+date: 2026-12-04
+category: "学习笔记"
+tags: ["学习", "笔记"]
+draft: true
+---
+```
+
+下方用 Markdown 写正文。确认完成后，将 `draft` 改为 `false`，提交并推送到 `main` 分支，网站会自动更新。草稿和未来日期的文章不会生成公开页面；未来文章需要在日期到达后再次触发部署。
+
+也可以直接在 GitHub 网页中创建、修改文章，不需要在本地运行网站。发布前请查看 Pages 构建结果。日期按北京时间理解，建议统一使用 `YYYY-MM-DD`。`draft: true` 只控制网页是否生成；公开仓库中的 Markdown 源文件仍然可见，私人草稿请保存在仓库外。
+
+图片放到 `public/images/`，文章中这样引用：`![图片说明](/images/my-photo.jpg)`。图片需要自行提供，建议上传前压缩。
+
+## 修改样式和网站信息
+
+| 修改内容 | 文件 |
+| --- | --- |
+| 名称、简介、导航、GitHub 链接 | `src/config.ts` |
+| 全站颜色、字体、圆角、页面宽度 | `src/styles/theme.css` |
+| 布局、卡片、手机适配 | `src/styles/global.css` |
+| 首页结构、欢迎语 | `src/pages/index.astro` |
+| 关于页面 | `src/pages/about.astro` |
+| 公共页头、页脚、SEO 信息 | `src/layouts/Base.astro` |
+| 文章页面 | `src/pages/posts/[...id].astro` |
+
+文章和外观独立存放，更换样式不需要改写 Markdown。配色首先修改 `theme.css` 中的变量，部分插画颜色和装饰性背景需要同步调整组件和 `global.css`。调整分类需要同时修改 `src/config.ts` 和 `src/content.config.ts`。
+
+## 初始内容
+
+已提供一篇欢迎文章，以及两篇带有“写作示例”提示的模板文章。示例不代表作者的真实经历，随时可以替换、删除，或设置 `draft: true` 隐藏。
+
+## 已包含
+
+- 响应式布局、分类筛选、标题/简介/标签搜索。
+- Markdown 文章、代码高亮、自动目录、阅读时间、草稿过滤。
+- RSS：`/rss.xml`；站点地图：`/sitemap.xml`；自定义 404。
+- GitHub Actions 自动检查、构建和发布。
+
+这是静态网站，写作入口在源码或 GitHub 网页中。评论和在线编辑后台尚未启用。

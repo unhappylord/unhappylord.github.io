@@ -1,0 +1,50 @@
+---
+import { site, navigation } from '../config';
+import Icon from '../components/Icon.astro';
+import '../styles/theme.css';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; article?: boolean; }
+const { title, description = site.description, article = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : site.title;
+const canonical = new URL(Astro.url.pathname, site.url);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social.svg', site.url)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">跳到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="/" aria-label={`${site.title}首页`}>
+          <span class="brand-icon"><Icon name="cat" size={28} /></span>
+          <span>{site.title}<small>UNHAPPYLORD'S LITTLE CORNER</small></span>
+        </a>
+        <nav aria-label="主要导航">
+          {navigation.map((item) => <a href={item.href} class:list={{ active: Astro.url.pathname === item.href }} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>)}
+          <a class="github-nav" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub 个人主页（新窗口）"><Icon name="github" /></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-footer wrap">
+      <span>© {new Date().getFullYear()} {site.author} <span class="footer-dot">·</span> {site.motto}</span>
+      <div><a href="/rss.xml"><Icon name="rss" size={15}/> RSS 订阅</a><span class="footer-cat"><Icon name="cat" size={19}/> 把平凡的小事，认真收藏。</span></div>
+    </footer>
+  </body>
+</html>

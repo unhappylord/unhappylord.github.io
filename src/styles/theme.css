@@ -1,0 +1,17 @@
+/* 换风格从这里开始：不必修改文章或页面结构。 */
+:root {
+  --color-bg: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-text: #353848;
+  --color-muted: #767b8d;
+  --color-primary: #78669f;
+  --color-primary-hover: #635184;
+  --color-primary-soft: #efebf7;
+  --color-green: #527b6b;
+  --color-green-soft: #edf5f0;
+  --color-border: #e9eaf1;
+  --radius-card: 18px;
+  --radius-hero: 24px;
+  --font-body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --page-width: 1140px;
+}

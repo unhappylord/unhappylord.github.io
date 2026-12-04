@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getPosts, postUrl, formatDate, readingTime, type Post } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({ params: { id: post.id }, props: { post, next: posts[index + 1] } }));
+}
+interface Props { post: Post; next?: Post; }
+const { post, next } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+<Base title={post.data.title} description={post.data.description} article>
+  <div class="article-breadcrumb"><a href="/">首页</a><span>/</span><a href="/archive/">文章归档</a><span>/</span><span>{post.data.category}</span></div>
+  <div class="article-grid">
+    <article class="article-body">
+      <header class="article-header"><span class="category-label">{post.data.category}</span><h1>{post.data.title}</h1><p class="article-description">{post.data.description}</p><div class="post-meta"><span><Icon name="calendar" size={15}/>{formatDate(post.data.date)}</span><span><Icon name="clock" size={15}/>{readingTime(post.body)} 分钟阅读</span><span>不怡大人</span></div></header>
+      {post.data.example && <aside class="example-notice"><Icon name="book" size={20}/><p><strong>这是一篇写作示例</strong><br/>供参考或替换，内容不代表作者的真实生活经历。</p></aside>}
+      <div class="prose"><Content/></div>
+      <div class="article-tags">{post.data.tags.map((tag) => <span>#{tag}</span>)}</div>
+      <div class="article-signoff"><Icon name="cat" size={30}/><p>谢谢你读到这里。<br/><small>愿今天的你，也有一点小小的收获。</small></p></div>
+      <nav class="article-bottom" aria-label="继续阅读"><a href="/archive/">查看全部文章</a>{next && <a href={postUrl(next)}>继续读：{next.data.title}</a>}</nav>
+    </article>
+    {toc.length > 0 && <aside class="article-toc"><p>这篇文章里</p><nav aria-label="文章目录">{toc.map((heading) => <a class:list={{ indent: heading.depth === 3 }} href={`#${heading.slug}`}>{heading.text}</a>)}</nav><a href="#main" class="back-top">回到顶部</a></aside>}
+  </div>
+</Base>

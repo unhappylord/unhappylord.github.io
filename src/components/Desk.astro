@@ -1,0 +1,33 @@
+---
+interface Props { small?: boolean; }
+const { small = false } = Astro.props;
+---
+<svg class:list={['desk-art', { small }]} viewBox="0 0 490 330" role="img" aria-label="一本摊开的笔记、一只趴着的小猫和一杯热茶">
+  <ellipse cx="255" cy="293" rx="189" ry="17" fill="#ddd7ed" opacity=".5"/>
+  <circle cx="269" cy="155" r="126" fill="#e9e4f8"/>
+  <g fill="none" stroke="#81769d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m89 77 5-12 5 12 12 5-12 5-5 12-5-12-12-5Z" fill="#fff"/>
+    <path d="m389 100 3-8 4 8 8 4-8 3-4 8-3-8-8-3Z" fill="#f8dc87" stroke="#c6ab61"/>
+    <path d="M393 205q38-32 37-59" fill="none" stroke-dasharray="4 7" opacity=".5"/>
+    <g transform="rotate(-7 240 220)">
+      <path d="M96 177q72-21 138 4 65-25 138-4v97q-70-14-138 6-66-20-138-6Z" fill="#b3a4cf"/>
+      <path d="M96 169q70-19 138 5 69-24 138-5v97q-70-17-138 7-68-24-138-7Z" fill="#fff"/>
+      <path d="M234 175v97" stroke="#d6cede"/>
+      <path d="M116 193q43-7 94 6m-94 12q43-7 94 6m-94 12q43-7 94 6" stroke="#d9d4e3"/>
+      <path d="M258 194h83m-83 17h83m-83 17h58" stroke="#d9d4e3"/>
+      <path d="m276 249 8-11 8 11 8-11 8 11" stroke="#c7aedb"/>
+    </g>
+    <path d="M211 133q-12-37-1-67l29 23q27-8 51 2l30-23q9 34-2 65 31 15 22 37-10 23-72 21-66 0-68-23-3-20 11-35Z" fill="#fff"/>
+    <path d="m219 83 13 13-14 6m92-17-13 13 14 6" stroke="#e6c1cf" fill="#f6dde5"/>
+    <path d="M231 132q6 7 12 0m41 0q6 7 12 0m-37 12 5 4 5-4m-5 4v4q-5 7-10 0m10 0q5 7 10 0" fill="none"/>
+    <path d="M217 148h-20m20 6-18 3m111-9h20m-20 6 18 3" stroke="#c0b5cf"/>
+    <ellipse cx="228" cy="146" rx="8" ry="4" fill="#f2d7e1" stroke="none"/>
+    <ellipse cx="298" cy="146" rx="8" ry="4" fill="#f2d7e1" stroke="none"/>
+    <path d="M315 177q50 6 47-21-2-13-17-8" fill="none" stroke="#81769d" stroke-width="9"/>
+    <path d="M315 177q50 6 47-21-2-13-17-8" fill="none" stroke="white" stroke-width="5"/>
+    <path d="M389 242h33v34q-17 16-33 0Z" fill="#e0ece5" stroke="#8ca99a"/>
+    <path d="M422 248q23-2 13 17h-13m-22-35q-9-10 1-20m12 19q-8-10 1-19" fill="none" stroke="#8ca99a"/>
+    <path d="m71 236 13 45 7-2-13-45Z" fill="#e8be93" stroke="#bb9679"/>
+    <path d="m84 281 7-2-1 14Z" fill="#fff" stroke="#bb9679"/>
+  </g>
+</svg>

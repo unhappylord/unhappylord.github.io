@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { formatDate, readingTime, postUrl, type Post } from '../lib/posts';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const isStudy = post.data.category === '学习笔记';
+---
+<article class="post-card" data-post data-category={post.data.category} data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLocaleLowerCase()}>
+  <div class:list={['post-symbol', isStudy ? 'study' : 'life']} aria-hidden="true">
+    <Icon name={isStudy ? 'book' : 'flower'} size={40}/><span class="symbol-spark">✦</span>
+  </div>
+  <div class="post-card-content">
+    <div class="post-labels"><span class:list={['category-label', isStudy ? 'study' : 'life']}>{post.data.category}</span>{post.data.example && <span class="example-label">写作示例</span>}</div>
+    <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+    <p>{post.data.description}</p>
+    <div class="post-meta"><span><Icon name="calendar" size={14}/>{formatDate(post.data.date)}</span><span><Icon name="clock" size={14}/>{readingTime(post.body)} 分钟阅读</span><span class="post-tag">#{post.data.tags[0] || '随记'}</span></div>
+  </div>
+</article>

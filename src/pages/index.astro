@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Desk from '../components/Desk.astro';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { site, categories } from '../config';
+const posts = await getPosts();
+---
+<Base>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> 欢迎来到我的小小世界</p>
+      <h1>慢慢学习，<br/>也好好<span class="highlight">生活。</span></h1>
+      <p class="hero-description">把学到的知识写下来，<br/>把平凡日子里的小美好，也一起收藏。</p>
+      <a class="primary-button" href="#latest"><Icon name="book" size={18}/>翻开我的记录</a>
+      <span class="hero-note">一点点积累，一点点成为自己。</span>
+    </div>
+    <div class="hero-visual"><Desk/><span class="art-caption">今天，也有值得记下的小事。</span></div>
+  </section>
+  <div class="content-heading" id="latest"><div><span class="section-kicker">THE LATEST</span><h2>最近的记录<span>✦</span></h2></div><span class="heading-note">文字会替我们记得</span></div>
+  <div class="home-grid">
+    <PostList posts={posts}/>
+    <aside class="sidebar" aria-label="作者和网站信息">
+      <section class="profile-card">
+        <div class="profile-avatar"><Icon name="cat" size={45}/><span>✦</span></div>
+        <h2>{site.author}</h2><p class="profile-handle">@unhappylord</p>
+        <p class="profile-description">在这里记录学习笔记，<br/>也留住生活中的小小片段。</p>
+        <div class="profile-stats"><div><strong>{posts.length}</strong><span>篇记录</span></div><div><strong>{categories.length}</strong><span>个分类</span></div></div>
+        <a class="subtle-link" href="/about/">多了解我一点</a>
+      </section>
+      <section class="little-note"><Icon name="heart" size={19}/><h3>给自己的一句话</h3><p>不用急着抵达。<br/>每一小步，都算数。</p><span>TAKE YOUR TIME</span></section>
+      <a class="rss-card" href="/rss.xml"><Icon name="rss" size={21}/><span><strong>订阅这个小角落</strong><small>用 RSS，慢慢读新文章</small></span></a>
+    </aside>
+  </div>
+</Base>
