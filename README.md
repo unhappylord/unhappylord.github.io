@@ -1,6 +1,6 @@
 # 不怡大人的个人网站
 
-学习笔记与生活记录。使用 Astro 和 Markdown 构建，发布目标为 https://unhappylord.github.io/ 。
+学习笔记与生活记录。使用 Astro 和 Markdown 构建，独立域名目标为 https://unhappylord.cn/ ，继续通过 GitHub Pages 托管。
 
 ## 本地预览
 
@@ -25,9 +25,31 @@ npm.cmd run preview
 2. 上传本项目源码，包括 `.github/workflows/deploy.yml` 和 `package-lock.json`。不要上传 `node_modules`、`dist` 或 `.env`。
 3. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 4. 提交到 `main` 分支，等待 Actions 中的部署流程成功。
-5. 访问 https://unhappylord.github.io/ 。
+5. 未绑定独立域名时，访问 https://unhappylord.github.io/ 。绑定完成后，访问 https://unhappylord.cn/ 。
 
 已提供自动部署工作流，不需要申请或填写部署 Token。首次连接 GitHub 的本地推送，仍需要通过 GitHub 的正常登录授权。
+
+## 独立域名 unhappylord.cn
+
+本分支已准备好新域名配置。完成域名注册、实名认证和下列配置后，再合并到 `main` 发布。
+
+1. 在域名注册商处注册 `unhappylord.cn`，完成持有者实名认证。
+2. 在 GitHub **个人设置 → Pages → Add a domain** 添加 `unhappylord.cn`，按 GitHub 当场生成的内容添加 TXT 验证记录，完成验证并保留这条记录。
+3. 在仓库 **Settings → Pages → Custom domain** 保存 `unhappylord.cn`。
+4. 在该域名的 DNS 控制台添加以下记录；如存在同名冲突记录，先核实用途再调整。
+
+| 类型 | 主机记录 | 记录值 |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `unhappylord.github.io` |
+
+5. 等待 GitHub 的 DNS 检查与 HTTPS 证书签发完成，开启 **Enforce HTTPS**。
+6. 合并域名配置分支到 `main`，确认自动部署成功，并检查首页、文章、RSS 与站点地图均使用新网址。
+
+此项目使用 GitHub Actions 部署，域名绑定以仓库 Pages 设置为准，不需要额外创建 `CNAME` 文件。GitHub 仓库名和个人主页链接保留原值；网站地址、搜索引擎规范链接、RSS、站点地图和分享图使用 `unhappylord.cn`。
 
 ## 写一篇新文章
 

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://unhappylord.github.io',
+  site: 'https://unhappylord.cn',
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
