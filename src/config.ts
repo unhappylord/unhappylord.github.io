@@ -2,10 +2,10 @@
 export const site = {
   title: '不怡の小屋',
   author: '不怡大人',
-  description: '记录学习的收获，也收藏生活里小小的美好。这里是不怡の小屋。',
+  description: '欢迎来到不怡の小屋。',
   url: 'https://blog.unhappylord.cn',
   github: 'https://github.com/unhappylord',
-  motto: '慢慢学习，好好生活。',
+  motto: '华风夏韵，洛水天依。',
 };
 
 export const categories = ['学习笔记', '生活记录'] as const;
@@ -20,9 +20,9 @@ export const navigation = [
 // 替换图片时使用 public/images 下的路径；留空时使用蓝白装饰背景。
 export const themeImages = {
   wallpaper: '',
-  themeArt: '',
+  themeArt: '/images/themeArt.jpg',
   avatar: '/images/avatar.jpg',
-  lifePhoto: '',
+  lifePhoto: '/images/lifePhoto.jpg',
 };
 
 // 按数组顺序循环播放；清空列表后使用上面的单张 wallpaper 或蓝白背景。
