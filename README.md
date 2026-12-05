@@ -1,6 +1,6 @@
 # 不怡大人的个人网站
 
-学习笔记与生活记录。使用 Astro 和 Markdown 构建，博客域名目标为 https://blog.unhappylord.cn/ ，继续通过 GitHub Pages 托管。主域名 `unhappylord.cn` 留作其他用途。
+学习笔记与生活记录。使用 Astro 和 Markdown 构建，网站地址为 https://blog.unhappylord.cn/ ，通过 GitHub Pages 托管。主域名 `unhappylord.cn` 留作其他用途。
 
 ## 本地预览
 
@@ -31,19 +31,18 @@ npm.cmd run preview
 
 ## 博客域名 blog.unhappylord.cn
 
-本分支已准备好博客子域名配置。完成主域名注册、实名认证及注册局审核，并完成下列绑定配置后，再合并到 `main` 发布。根域名 `unhappylord.cn` 留作其他用途。
-
-1. 在域名注册商处注册 `unhappylord.cn`，完成持有者实名认证并等待注册局审核通过。域名处于 `clientHold` 时，先在注册商控制台查看审核或锁定原因，待状态恢复后继续切换。
-2. 在 GitHub **个人设置 → Pages → Add a domain** 添加 `unhappylord.cn`，按 GitHub 当场生成的内容添加 TXT 验证记录，完成验证并保留这条记录。
-3. 在仓库 **Settings → Pages → Custom domain** 保存 `blog.unhappylord.cn`。
-4. 在该域名的 DNS 控制台添加以下记录；如存在同名冲突记录，先核实用途再调整。
+博客使用子域名 `blog.unhappylord.cn`。仓库 **Settings → Pages → Custom domain** 设置为 `blog.unhappylord.cn`，阿里云 DNS 控制台中的博客解析记录如下：
 
 | 类型 | 主机记录 | 记录值 |
 | --- | --- | --- |
 | CNAME | `blog` | `unhappylord.github.io` |
 
-5. 等待 GitHub 的 DNS 检查与 HTTPS 证书签发完成，开启 **Enforce HTTPS**。
-6. 合并域名配置分支到 `main`，确认自动部署成功，并检查首页、文章、RSS 与站点地图均使用新网址。
+维护域名时，请注意：
+
+- 域名须保持注册有效并通过实名认证及注册局审核。若状态出现 `clientHold`，在注册商控制台检查审核或锁定原因。
+- GitHub Pages 的 DNS 检查与证书签发完成后，应开启 **Enforce HTTPS**。
+- 如需验证域名所有权，在 GitHub **个人设置 → Pages → Add a domain** 添加 `unhappylord.cn`，按页面生成的内容添加 TXT 记录并完成验证；验证后保留这条记录。
+- 更换域名时，同步修改 `astro.config.mjs`、`src/config.ts`、`public/robots.txt` 和 `public/social.svg`，部署后检查首页、文章、RSS 与站点地图。
 
 此项目使用 GitHub Actions 部署，域名绑定以仓库 Pages 设置为准，不需要额外创建 `CNAME` 文件。GitHub 仓库名和个人主页链接保留原值；网站地址、搜索引擎规范链接、RSS、站点地图和分享图使用 `blog.unhappylord.cn`。博客只使用 `blog` 这条业务解析记录；根域名和 `www` 的业务解析按今后的实际用途配置。
 
