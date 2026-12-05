@@ -18,30 +18,38 @@ const { posts, filterCategories = true } = Astro.props;
   <p class="list-end" id="list-status" role="status" aria-live="polite">共 {posts.length} 篇文章 · 每一点记录，都有意义</p>
 </section>
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-post]');
-  const input = document.querySelector<HTMLInputElement>('#post-search');
-  const empty = document.querySelector<HTMLElement>('#empty-state');
-  const status = document.querySelector<HTMLElement>('#list-status');
-  let selected = 'all';
-  function filter() {
-    const query = input?.value.trim().toLocaleLowerCase() || '';
-    let count = 0;
-    cards.forEach((card) => {
-      const matches = (selected === 'all' || card.dataset.category === selected) && (card.dataset.search || '').includes(query);
-      card.hidden = !matches;
-      if (matches) count++;
-    });
-    if (empty) empty.hidden = count !== 0;
-    if (status) status.textContent = `共 ${count} 篇文章 · 每一点记录，都有意义`;
-  }
-  buttons.forEach((button) => button.addEventListener('click', () => {
-    selected = button.dataset.filter || 'all';
-    buttons.forEach((item) => {
-      item.classList.toggle('selected', item === button);
-      item.setAttribute('aria-pressed', String(item === button));
-    });
+  function initializePostList() {
+    const panel = document.querySelector<HTMLElement>('.posts-panel');
+    if (!panel || panel.dataset.initialized) return;
+    panel.dataset.initialized = 'true';
+    const buttons = panel.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = panel.querySelectorAll<HTMLElement>('[data-post]');
+    const input = panel.querySelector<HTMLInputElement>('#post-search');
+    const empty = panel.querySelector<HTMLElement>('#empty-state');
+    const status = panel.querySelector<HTMLElement>('#list-status');
+    let selected = 'all';
+    function filter() {
+      const query = input?.value.trim().toLocaleLowerCase() || '';
+      let count = 0;
+      cards.forEach((card) => {
+        const matches = (selected === 'all' || card.dataset.category === selected) && (card.dataset.search || '').includes(query);
+        card.hidden = !matches;
+        if (matches) count++;
+      });
+      if (empty) empty.hidden = count !== 0;
+      if (status) status.textContent = `共 ${count} 篇文章 · 每一点记录，都有意义`;
+    }
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      selected = button.dataset.filter || 'all';
+      buttons.forEach((item) => {
+        item.classList.toggle('selected', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      filter();
+    }));
+    input?.addEventListener('input', filter);
     filter();
-  }));
-  input?.addEventListener('input', filter);
+  }
+  initializePostList();
+  document.addEventListener('astro:page-load', initializePostList);
 </script>

@@ -28,14 +28,14 @@ export const themeImages = {
 // 按数组顺序循环播放；清空列表后使用上面的单张 wallpaper 或蓝白背景。
 export const backgroundSlideshow = {
   images: [
-    '/images/1.jpeg',
+    '/images/1.jpg',
     '/images/2.jpg',
     '/images/3.png',
-    '/images/4.jpg',
-    '/images/5.png',
+    '/images/4.png',
+    '/images/5.jpg',
     '/images/6.jpg',
     '/images/7.jpg',
-    '/images/8.jpg',
+    '/images/8.jpeg',
     '/images/9.jpg',
   ],
   intervalMs: 12_000,

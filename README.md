@@ -104,8 +104,9 @@ draft: true
 顶部副标题为 `UNHAPPYLORD · LITTLE HOME`。五个主要模块为首页、项目、文章、生活、关于我；原 `/archive/` 仍保留全部文章归档。
 
 - 首页展示最新的学习笔记；文章模块只展示学习笔记，生活模块展示生活记录。
-- 背景图片放在 `public/images/`，在 `src/config.ts` 的 `backgroundSlideshow.images` 中按播放顺序填写路径（例如 `/images/1.jpeg`）。当前 9 张图片按 1→9 循环，每 12 秒切换，淡入淡出 1.5 秒；分别修改 `intervalMs`、`fadeMs` 即可调整时间，单位为毫秒。
+- 背景图片放在 `public/images/`，在 `src/config.ts` 的 `backgroundSlideshow.images` 中按播放顺序填写路径（例如 `/images/1.jpg`），注意 `.jpg`、`.jpeg`、`.png` 后缀与实际文件一致。当前 9 张图片按新文件名 1→9 循环，每 12 秒切换，淡入淡出 1.5 秒；分别修改 `intervalMs`、`fadeMs` 即可调整时间，单位为毫秒。
 - 背景固定在屏幕上、居中保持比例并裁切铺满。只预先加载下一张，加载成功后才切换；图片失败时跳过，切到其他标签页时暂停，系统开启“减少动态效果”时保持静态背景。
+- 站内导航使用 Astro ClientRouter，背景元素通过 `transition:persist` 跨页面保留。切换首页、项目、文章、生活、关于我以及浏览器前进/后退时，当前图片和轮播计时继续运行；手动刷新页面会重新开始播放。文章列表通过 `astro:page-load` 初始化，站内切换后搜索与分类筛选仍然可用。
 - 清空轮播列表后，会使用 `themeImages.wallpaper` 中的单张壁纸；两处都留空则使用蓝白装饰背景。主题插画、头像和生活照片仍在 `themeImages` 设置。
 - 修改 `src/styles/theme.css` 中的变量，可以调整蓝色、背景虚化、卡片透明度与圆角。
 - 背景目前轻微虚化 `4px`，修改 `--home-background-blur` 可以调整程度，`0px` 表示清晰原图。

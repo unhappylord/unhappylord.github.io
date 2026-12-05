@@ -10,6 +10,7 @@ const fade = Math.max(0, Math.min(backgroundSlideshow.fadeMs, interval / 2));
   class:list={['tg-wallpaper', { 'has-images': images.length > 0 }]}
   aria-hidden="true"
   data-background-slideshow
+  transition:persist="blog-background"
   data-images={JSON.stringify(images)}
   data-interval={interval}
   data-fade={fade}

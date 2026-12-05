@@ -2,6 +2,7 @@
 import { site, navigation } from '../config';
 import Icon from '../components/Icon.astro';
 import BackgroundSlideshow from '../components/BackgroundSlideshow.astro';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/theme.css';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; article?: boolean; activeSection?: string; }
@@ -10,8 +11,9 @@ const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url);
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" transition:animate="none">
   <head>
+    <ClientRouter fallback="swap" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#d6effc" />
