@@ -1,6 +1,6 @@
 # 不怡の小屋
 
-学习笔记与生活记录。使用 Astro 和 Markdown 构建，网站地址为 https://blog.unhappylord.cn/ ，通过 GitHub Pages 托管。主域名 `unhappylord.cn` 留作其他用途。
+学习笔记与生活记录。使用 Astro 和 Markdown 构建，网站地址为 https://blog.unhappylord.cn/ ，通过 GitHub Pages 托管。
 
 ## 本地预览
 
@@ -11,7 +11,9 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-打开终端提示的本地网址。修改文章和样式会自动刷新。检查和生成正式网页：
+打开终端提示的本地网址。修改文章和样式会自动刷新。
+
+检查和生成正式网页：
 
 ```powershell
 npm.cmd run check
@@ -33,9 +35,9 @@ npm.cmd run preview
 
 博客使用子域名 `blog.unhappylord.cn`。仓库 **Settings → Pages → Custom domain** 设置为 `blog.unhappylord.cn`，阿里云 DNS 控制台中的博客解析记录如下：
 
-| 类型 | 主机记录 | 记录值 |
-| --- | --- | --- |
-| CNAME | `blog` | `unhappylord.github.io` |
+| 类型  | 主机记录 | 记录值                  |
+| ----- | -------- | ----------------------- |
+| CNAME | `blog`   | `unhappylord.github.io` |
 
 维护域名时，请注意：
 
@@ -45,6 +47,33 @@ npm.cmd run preview
 - 更换域名时，同步修改 `astro.config.mjs`、`src/config.ts`、`public/robots.txt` 和 `public/social.svg`，部署后检查首页、文章、RSS 与站点地图。
 
 此项目使用 GitHub Actions 部署，域名绑定以仓库 Pages 设置为准，不需要额外创建 `CNAME` 文件。GitHub 仓库名和个人主页链接保留原值；网站地址、搜索引擎规范链接、RSS、站点地图和分享图使用 `blog.unhappylord.cn`。博客只使用 `blog` 这条业务解析记录；根域名和 `www` 的业务解析按今后的实际用途配置。
+
+## 更新内容提交上传
+
+在项目目录打开powershell，依次执行：
+
+```powershell
+git add "需要修改或上传的文件名"
+git commit -m "修改说明"
+git push origin main
+```
+
+例如：
+
+```powershell
+git add README.md
+git commit -m "Update README"
+git push origin main
+```
+
+如果需要提交项目里的所有修改，可以用：
+
+```powershell
+git add .
+git status
+git commit -m "更新博客内容和样式"
+git push origin main
+```
 
 ## 写一篇新文章
 
@@ -73,15 +102,15 @@ draft: true
 
 ## 修改样式和网站信息
 
-| 修改内容 | 文件 |
-| --- | --- |
-| 名称、简介、导航、GitHub 链接 | `src/config.ts` |
-| 全站颜色、字体、圆角、页面宽度 | `src/styles/theme.css` |
-| 布局、卡片、手机适配 | `src/styles/global.css` |
-| 首页结构、欢迎语 | `src/pages/index.astro` |
-| 关于页面 | `src/pages/about.astro` |
-| 公共页头、页脚、SEO 信息 | `src/layouts/Base.astro` |
-| 文章页面 | `src/pages/posts/[...id].astro` |
+| 修改内容                       | 文件                            |
+| ------------------------------ | ------------------------------- |
+| 名称、简介、导航、GitHub 链接  | `src/config.ts`                 |
+| 全站颜色、字体、圆角、页面宽度 | `src/styles/theme.css`          |
+| 布局、卡片、手机适配           | `src/styles/global.css`         |
+| 首页结构、欢迎语               | `src/pages/index.astro`         |
+| 关于页面                       | `src/pages/about.astro`         |
+| 公共页头、页脚、SEO 信息       | `src/layouts/Base.astro`        |
+| 文章页面                       | `src/pages/posts/[...id].astro` |
 
 文章和外观独立存放，更换样式不需要改写 Markdown。配色首先修改 `theme.css` 中的变量，部分插画颜色和装饰性背景需要同步调整组件和 `global.css`。调整分类需要同时修改 `src/config.ts` 和 `src/content.config.ts`。
 
@@ -97,7 +126,6 @@ draft: true
 - GitHub Actions 自动检查、构建和发布。
 
 这是静态网站，写作入口在源码或 GitHub 网页中。评论和在线编辑后台尚未启用。
-
 
 ## 蓝白毛玻璃主题
 
