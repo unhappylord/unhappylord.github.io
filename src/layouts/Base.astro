@@ -1,6 +1,7 @@
 ---
-import { site, navigation, themeImages } from '../config';
+import { site, navigation } from '../config';
 import Icon from '../components/Icon.astro';
+import BackgroundSlideshow from '../components/BackgroundSlideshow.astro';
 import '../styles/theme.css';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; article?: boolean; activeSection?: string; }
@@ -30,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
   <body id="tianyi-glass-blog">
     <a href="#main" class="skip-link">跳到主要内容</a>
     <div class="tg-stage">
-    <div class="tg-wallpaper" aria-hidden="true">{themeImages.wallpaper && <img src={themeImages.wallpaper} alt=""/>}</div><div class="tg-tint" aria-hidden="true"></div>
+    <BackgroundSlideshow /><div class="tg-tint" aria-hidden="true"></div>
     <div class="tg-shell">
     <header class="tg-glass tg-nav-shell">
         <a class="tg-brand" href="/" aria-label={`${site.title}首页`}>

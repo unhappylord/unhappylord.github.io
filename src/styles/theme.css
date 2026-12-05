@@ -1,7 +1,7 @@
 /* 可在这里调整主题；图片路径在 src/config.ts 的 themeImages 中修改。 */
 :root {
   --home-accent: #66ccff;
-  --home-background-blur: 16px;
+  --home-background-blur: 4px;
   --home-glass-opacity: .76;
   --home-card-radius: 24px;
 }

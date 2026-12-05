@@ -1,0 +1,110 @@
+---
+import { backgroundSlideshow, themeImages } from '../config';
+
+const images = [...new Set(backgroundSlideshow.images.filter(Boolean))];
+if (!images.length && themeImages.wallpaper) images.push(themeImages.wallpaper);
+const interval = Math.max(3000, backgroundSlideshow.intervalMs);
+const fade = Math.max(0, Math.min(backgroundSlideshow.fadeMs, interval / 2));
+---
+<div
+  class:list={['tg-wallpaper', { 'has-images': images.length > 0 }]}
+  aria-hidden="true"
+  data-background-slideshow
+  data-images={JSON.stringify(images)}
+  data-interval={interval}
+  data-fade={fade}
+  data-index="0"
+  style={`--wallpaper-fade: ${fade}ms`}
+>
+  {images.length > 0 && <img src={images[0]} alt="" class="is-active" fetchpriority="high" decoding="async" />}
+  {images.length > 1 && <img alt="" decoding="async" />}
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-background-slideshow]');
+  if (root) {
+    const sources: string[] = JSON.parse(root.dataset.images || '[]');
+    const layers = Array.from(root.querySelectorAll('img'));
+    const interval = Number(root.dataset.interval);
+    const fade = Number(root.dataset.fade);
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const failed = new Set<number>();
+    let current = 0;
+    let slot = 0;
+    let timer: number | undefined;
+    let generation = 0;
+    let transitioning = false;
+    let pending: Promise<number | null> | undefined;
+    const enabled = () => !document.hidden && !motion.matches && sources.length > 1;
+
+    // Decode before revealing a layer; a timeout also handles stalled image requests.
+    async function load(image: HTMLImageElement, source: string) {
+      return new Promise<boolean>((resolve) => {
+        let settled = false;
+        const finish = (success: boolean) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeout);
+          image.onload = image.onerror = null;
+          resolve(success);
+        };
+        const timeout = window.setTimeout(() => finish(false), 20_000);
+        image.onload = () => image.decode().then(() => finish(true), () => finish(false));
+        image.onerror = () => finish(false);
+        image.src = source;
+      });
+    }
+
+    async function prepareNext() {
+      for (let step = 1; step < sources.length; step++) {
+        const next = (current + step) % sources.length;
+        if (failed.has(next)) continue;
+        if (await load(layers[1 - slot], sources[next])) return next;
+        failed.add(next);
+      }
+      return null;
+    }
+
+    function schedule(delay = interval) {
+      window.clearTimeout(timer);
+      if (!enabled() || transitioning) return;
+      pending ??= prepareNext();
+      const version = generation;
+      timer = window.setTimeout(async () => {
+        const next = await pending;
+        if (version !== generation || !enabled() || next == null) return;
+        transitioning = true;
+        const previous = layers[slot];
+        slot = 1 - slot;
+        current = next;
+        root!.dataset.index = String(current);
+        layers[slot].classList.add('is-active');
+        previous.classList.remove('is-active');
+        pending = undefined;
+        window.setTimeout(() => {
+          previous.removeAttribute('src');
+          transitioning = false;
+          schedule(interval - fade);
+        }, fade);
+      }, delay);
+    }
+
+    function syncPlayback() {
+      generation++;
+      window.clearTimeout(timer);
+      schedule();
+    }
+
+    if (layers.length > 1) {
+      document.addEventListener('visibilitychange', syncPlayback);
+      motion.addEventListener('change', syncPlayback);
+      // A broken first image can still recover to the next available background.
+      layers[0].addEventListener('error', () => {
+        if (current !== 0 || slot !== 0) return;
+        failed.add(0);
+        if (enabled()) schedule(0);
+      }, { once: true });
+      schedule();
+    }
+  }
+</script>
