@@ -3,7 +3,7 @@ export const site = {
   title: '不怡大人的个人网站',
   author: '不怡大人',
   description: '记录学习的收获，也收藏生活里小小的美好。这里是不怡大人的个人网站。',
-  url: 'https://unhappylord.cn',
+  url: 'https://blog.unhappylord.cn',
   github: 'https://github.com/unhappylord',
   motto: '慢慢学习，好好生活。',
 };

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://unhappylord.cn/sitemap.xml
+Sitemap: https://blog.unhappylord.cn/sitemap.xml
