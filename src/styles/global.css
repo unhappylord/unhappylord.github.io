@@ -232,7 +232,7 @@
       #tianyi-glass-blog .tg-subpage { min-height:0; }
     }
     @media (prefers-reduced-motion:reduce) { #tianyi-glass-blog * { scroll-behavior:auto; } }
-  
+
 
 /* Production reading, navigation, and Markdown styles. */
 #tianyi-glass-blog { font-size:16px; }
