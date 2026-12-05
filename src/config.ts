@@ -21,7 +21,7 @@ export const navigation = [
 export const themeImages = {
   wallpaper: '',
   themeArt: '',
-  avatar: '',
+  avatar: '/images/avatar.jpg',
   lifePhoto: '',
 };
 
