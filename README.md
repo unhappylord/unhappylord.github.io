@@ -1,4 +1,4 @@
-# 不怡大人的个人网站
+# 不怡の小屋
 
 学习笔记与生活记录。使用 Astro 和 Markdown 构建，网站地址为 https://blog.unhappylord.cn/ ，通过 GitHub Pages 托管。主域名 `unhappylord.cn` 留作其他用途。
 
@@ -97,3 +97,13 @@ draft: true
 - GitHub Actions 自动检查、构建和发布。
 
 这是静态网站，写作入口在源码或 GitHub 网页中。评论和在线编辑后台尚未启用。
+
+
+## 蓝白毛玻璃主题
+
+顶部副标题为 `UNHAPPYLORD · LITTLE HOME`。五个主要模块为首页、项目、文章、生活、关于我；原 `/archive/` 仍保留全部文章归档。
+
+- 首页展示最新的学习笔记；文章模块只展示学习笔记，生活模块展示生活记录。
+- 图片可放入 `public/images/`，在 `src/config.ts` 的 `themeImages` 设置背景壁纸、主题插画、头像和生活照片。留空时使用蓝白装饰，不出现损坏的图片或占位提示。
+- 修改 `src/styles/theme.css` 中的变量，可以调整蓝色、背景虚化、卡片透明度与圆角。
+- 网站名称和导航仍在 `src/config.ts` 中维护；项目介绍在 `src/pages/projects.astro` 中修改。

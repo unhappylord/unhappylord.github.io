@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl, formatDate } from '../lib/posts';
+import { themeImages } from '../config';
+const posts = (await getPosts()).filter(post => post.data.category === '生活记录');
+---
+<Base title="生活"><section class="tg-subpage"><header class="tg-page-heading"><span class="tg-kicker">LIFE, IN LITTLE MOMENTS</span><h1>生活</h1><p>一些日常，一点心情，还有值得收藏的小小瞬间。</p></header><div class="tg-life-layout"><section class="tg-glass tg-timeline" aria-label="生活记录时间线"><h2>最近的日常</h2>{posts.map(post => <article class="tg-timeline-item"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}{post.data.example && ' · 写作示例'}</time><h3><a href={postUrl(post)}>{post.data.title}</a></h3><p>{post.data.description}</p></article>)}{posts.length === 0 && <p>生活里的小小片段，慢慢记录。</p>}</section><aside class="tg-glass tg-life-pictures">{themeImages.lifePhoto ? <img class="life-photo-full" src={themeImages.lifePhoto} alt="生活记录照片"/> : <div class="tg-landscape" aria-hidden="true"></div>}<h3>把喜欢的风景留下。</h3><p>不用等到特别的一天，<br/>平凡的日子也有值得收藏的光。</p></aside></div></section></Base>

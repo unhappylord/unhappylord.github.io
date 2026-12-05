@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config';
+---
+<Base title="项目"><section class="tg-subpage"><header class="tg-page-heading"><span class="tg-kicker">THINGS I MAKE</span><h1>项目</h1><p>把想法变成能看见、能使用的小作品。</p></header><article class="tg-glass tg-project-card"><div class="tg-project-visual" aria-label="个人博客项目示意"><div class="tg-mini-site"><div class="tg-mini-bar"><span></span><span></span><span></span></div><div class="tg-mini-body"><div class="tg-mini-copy"><b>慢慢学习，<br/>好好生活。</b>{site.title}</div><div class="tg-mini-art" aria-hidden="true">依</div></div></div></div><div class="tg-project-info"><div class="tg-tags"><span class="tg-tag">个人网站</span><span class="tg-tag">Astro</span><span class="tg-tag">Markdown</span></div><h2>{site.title}</h2><p>一个记录学习笔记和生活片段的个人博客。内容与样式分开维护，让每一篇记录都能慢慢积累，让外观也可以随着心情更新。</p><div class="tg-project-actions"><a class="tg-secondary" href="https://github.com/unhappylord/unhappylord.github.io" target="_blank" rel="noopener noreferrer"><Icon name="github" size={15}/>查看源码</a></div><details class="tg-project-details"><summary>项目介绍</summary><ul><li>用 Markdown 记录学习笔记与日常。</li><li>支持文章归档、搜索、RSS 订阅。</li><li>提交更新后，由 GitHub Pages 自动发布。</li></ul></details></div></article></section></Base>

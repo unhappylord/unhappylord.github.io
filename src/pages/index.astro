@@ -1,36 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import Desk from '../components/Desk.astro';
 import Icon from '../components/Icon.astro';
-import PostList from '../components/PostList.astro';
+import Avatar from '../components/Avatar.astro';
+import FeaturePost from '../components/FeaturePost.astro';
 import { getPosts } from '../lib/posts';
-import { site, categories } from '../config';
-const posts = await getPosts();
+import { themeImages } from '../config';
+const featured = (await getPosts()).find(post => post.data.category === '学习笔记');
 ---
 <Base>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> 欢迎来到我的小小世界</p>
-      <h1>慢慢学习，<br/>也好好<span class="highlight">生活。</span></h1>
-      <p class="hero-description">把学到的知识写下来，<br/>把平凡日子里的小美好，也一起收藏。</p>
-      <a class="primary-button" href="#latest"><Icon name="book" size={18}/>翻开我的记录</a>
-      <span class="hero-note">一点点积累，一点点成为自己。</span>
-    </div>
-    <div class="hero-visual"><Desk/><span class="art-caption">今天，也有值得记下的小事。</span></div>
-  </section>
-  <div class="content-heading" id="latest"><div><span class="section-kicker">THE LATEST</span><h2>最近的记录<span>✦</span></h2></div><span class="heading-note">文字会替我们记得</span></div>
-  <div class="home-grid">
-    <PostList posts={posts}/>
-    <aside class="sidebar" aria-label="作者和网站信息">
-      <section class="profile-card">
-        <div class="profile-avatar"><Icon name="cat" size={45}/><span>✦</span></div>
-        <h2>{site.author}</h2><p class="profile-handle">@unhappylord</p>
-        <p class="profile-description">在这里记录学习笔记，<br/>也留住生活中的小小片段。</p>
-        <div class="profile-stats"><div><strong>{posts.length}</strong><span>篇记录</span></div><div><strong>{categories.length}</strong><span>个分类</span></div></div>
-        <a class="subtle-link" href="/about/">多了解我一点</a>
-      </section>
-      <section class="little-note"><Icon name="heart" size={19}/><h3>给自己的一句话</h3><p>不用急着抵达。<br/>每一小步，都算数。</p><span>TAKE YOUR TIME</span></section>
-      <a class="rss-card" href="/rss.xml"><Icon name="rss" size={21}/><span><strong>订阅这个小角落</strong><small>用 RSS，慢慢读新文章</small></span></a>
-    </aside>
-  </div>
-</Base>
+          <div class="tg-grid">
+            <section class="tg-glass tg-profile" aria-label="个人名片">
+              <div class="tg-profile-top"><Avatar/><div><span class="tg-kicker">WELCOME TO MY LITTLE WORLD</span><h1>你好，我是不怡大人。</h1><p>记录学习的收获，收藏生活的小美好。<br>在喜欢的天蓝色里，慢慢成为自己。</p></div></div>
+              <div class="tg-profile-bottom"><div class="tg-tags"><span class="tg-tag"><Icon name="book" size={16}/>学习笔记</span><span class="tg-tag"><Icon name="flower" size={16}/>生活记录</span><span class="tg-tag"><Icon name="music" size={16}/>洛天依</span></div><a class="tg-text-button cursor-interaction" href="/about/">多了解我一点</a></div>
+            </section>
+            <section class="tg-glass tg-theme-art" aria-label="洛天依蓝白主题装饰"><div class="tg-theme-copy"><span class="tg-kicker">LUO TIANYI</span><h2>把平凡的日子，<br>写成自己的旋律。</h2><span class="tg-caption">慢慢学习 · 好好生活</span></div>{themeImages.themeArt ? <img class="theme-portrait" src={themeImages.themeArt} alt="洛天依主题插画"/> : <div class="tg-disc" aria-hidden="true"></div>}</section>
+          </div>
+          <div class="tg-welcome-line"><span><Icon name="star" size={16}/>不用急着抵达，每一小步都算数。</span><span>LEARNING · CREATING · LIVING</span></div>
+          <div class="tg-grid">
+            {featured ? <FeaturePost post={featured}/> : <section class="tg-glass tg-feature-body"><h2>新的笔记，慢慢积累。</h2><a href="/articles/">查看文章</a></section>}
+            <div class="tg-home-right"><section class="tg-glass tg-life-entry"><div><span class="tg-kicker">LIFE, IN LITTLE MOMENTS</span><h2>生活里的小小片段</h2><p>把日常写下来，<br>也给喜欢的风景留一个位置。</p></div>{themeImages.lifePhoto ? <img class="tg-life-photo" src={themeImages.lifePhoto} alt="生活记录照片"/> : <div class="tg-landscape tg-life-photo" aria-hidden="true"></div>}<a class="tg-text-button cursor-interaction" href="/life/">走进生活记录</a></section><section class="tg-glass tg-project-entry"><div class="tg-project-symbol"><Icon name="project" size={16}/></div><div><span class="tg-kicker">THINGS I MAKE</span><h3>一个慢慢生长的个人网站</h3><p>从一页记录，到自己的小小世界。</p></div><a class="tg-text-button cursor-interaction" href="/projects/">看看我的项目</a></section></div>
+          </div>
+        </Base>

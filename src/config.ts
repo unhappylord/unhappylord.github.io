@@ -1,8 +1,8 @@
 // 网站文字和导航在这里修改；颜色、圆角和字体在 src/styles/theme.css 修改。
 export const site = {
-  title: '不怡大人的个人网站',
+  title: '不怡の小屋',
   author: '不怡大人',
-  description: '记录学习的收获，也收藏生活里小小的美好。这里是不怡大人的个人网站。',
+  description: '记录学习的收获，也收藏生活里小小的美好。这里是不怡の小屋。',
   url: 'https://blog.unhappylord.cn',
   github: 'https://github.com/unhappylord',
   motto: '慢慢学习，好好生活。',
@@ -11,6 +11,16 @@ export const site = {
 export const categories = ['学习笔记', '生活记录'] as const;
 export const navigation = [
   { label: '首页', href: '/' },
-  { label: '文章归档', href: '/archive/' },
+  { label: '项目', href: '/projects/' },
+  { label: '文章', href: '/articles/' },
+  { label: '生活', href: '/life/' },
   { label: '关于我', href: '/about/' },
 ];
+
+// 替换图片时使用 public/images 下的路径；留空时使用蓝白装饰背景。
+export const themeImages = {
+  wallpaper: '',
+  themeArt: '',
+  avatar: '',
+  lifePhoto: '',
+};

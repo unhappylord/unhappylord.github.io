@@ -1,17 +1,13 @@
-/* 换风格从这里开始：不必修改文章或页面结构。 */
+/* 可在这里调整主题；图片路径在 src/config.ts 的 themeImages 中修改。 */
 :root {
-  --color-bg: #f7f8fc;
-  --color-surface: #ffffff;
-  --color-text: #353848;
-  --color-muted: #767b8d;
-  --color-primary: #78669f;
-  --color-primary-hover: #635184;
-  --color-primary-soft: #efebf7;
-  --color-green: #527b6b;
-  --color-green-soft: #edf5f0;
-  --color-border: #e9eaf1;
-  --radius-card: 18px;
-  --radius-hero: 24px;
-  --font-body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --page-width: 1140px;
+  --home-accent: #66ccff;
+  --home-background-blur: 16px;
+  --home-glass-opacity: .76;
+  --home-card-radius: 24px;
 }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 280px; background: #d6effc; }
+button, input { font: inherit; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

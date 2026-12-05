@@ -1,16 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Desk from '../components/Desk.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../config';
+import Avatar from '../components/Avatar.astro';
 ---
 <Base title="关于我">
-  <section class="about-intro"><div><p class="eyebrow">HELLO, I'M UNHAPPYLORD</p><h1>你好呀，<br/>我是<span class="highlight">不怡大人。</span></h1><p>欢迎来到我的个人网站。<br/>这里装着学习笔记，也装着生活记录。</p></div><Desk/></section>
-  <div class="about-content prose">
-    <h2>给想法，一个落脚的地方</h2><p>有些知识，写下来才更清楚；有些日常，记下来才不会悄悄溜走。这个网站，就是用来收藏这些片段的小角落。</p>
-    <div class="about-topics"><div><Icon name="book" size={24}/><h3>学习笔记</h3><p>整理知识、梳理思路，把复杂的事情一点点弄明白。</p></div><div><Icon name="flower" size={24}/><h3>生活记录</h3><p>记录日常的观察、感受，以及值得留住的小事。</p></div></div>
-    <h2>慢慢来，也很好</h2><p>这里不急着给每件事一个标准答案。比起追求完美，更想留下一些真实的记录，让想法随着时间慢慢生长。</p>
-    <p>如果你也喜欢这样的节奏，欢迎常来坐坐。</p>
-    <a class="primary-button" href={site.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18}/>我的 GitHub</a>
-  </div>
-</Base>
+          <header class="tg-page-heading"><span class="tg-kicker">A LITTLE ABOUT ME</span><h1>关于我</h1><p>很高兴，在这个小小的角落遇见你。</p></header>
+          <div class="tg-about-layout"><aside class="tg-glass tg-about-card"><Avatar/><h2>不怡大人</h2><p class="tg-handle">@unhappylord</p><div class="tg-tags" style="justify-content:center"><span class="tg-tag">学习</span><span class="tg-tag">生活</span><span class="tg-tag">天蓝色</span></div><p>慢慢学习，<br>也好好生活。</p><a class="tg-secondary cursor-interaction" href="https://github.com/unhappylord" target="_blank" rel="noopener noreferrer"><Icon name="github" size={15}/>GitHub 个人主页</a></aside><article class="tg-glass tg-about-main"><h2>你好，这里是不怡大人的小小世界。</h2><p>这里主要记录学习笔记与生活片段。把学到的知识写下来，也把平凡日子里的小美好，一起收藏。</p><p>喜欢的天蓝色，会成为这个小站的底色。希望每次来到这里，都能安静地读一点东西，遇见一点新的想法。</p><h3>你会在这里看到</h3><div class="tg-tags"><span class="tg-tag">做过的项目</span><span class="tg-tag">学习与思考</span><span class="tg-tag">日常的记录</span></div><blockquote class="tg-quote">不用急着抵达。<br>每一小步，都算数。</blockquote></article></div>
+        </Base>

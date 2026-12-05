@@ -3,14 +3,14 @@ import PostCard from './PostCard.astro';
 import Icon from './Icon.astro';
 import { categories } from '../config';
 import type { Post } from '../lib/posts';
-interface Props { posts: Post[]; }
-const { posts } = Astro.props;
+interface Props { posts: Post[]; filterCategories?: boolean; }
+const { posts, filterCategories = true } = Astro.props;
 ---
 <section class="posts-panel" aria-label="文章列表">
   <div class="list-toolbar">
-    <div class="category-filters" role="group" aria-label="按文章分类筛选">
+    {filterCategories && <div class="category-filters" role="group" aria-label="按文章分类筛选">
       {['全部文章', ...categories].map((category, index) => <button class:list={['filter-button', { selected: index === 0 }]} type="button" data-filter={index === 0 ? 'all' : category} aria-pressed={index === 0}>{category}{index === 0 && <span>{posts.length}</span>}</button>)}
-    </div>
+    </div>}
     <label class="search-box"><Icon name="search" size={17}/><span class="sr-only">搜索文章标题、简介或标签</span><input type="search" placeholder="找找感兴趣的内容" id="post-search" autocomplete="off" /></label>
   </div>
   <div class="post-list">{posts.map((post) => <PostCard post={post}/>)}</div>
