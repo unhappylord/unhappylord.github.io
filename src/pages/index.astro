@@ -10,12 +10,12 @@ const featured = (await getPosts()).find(post => post.data.category === '学习�
 <Base>
           <div class="tg-grid">
             <section class="tg-glass tg-profile" aria-label="个人名片">
-              <div class="tg-profile-top"><Avatar/><div><span class="tg-kicker">WELCOME TO MY LITTLE WORLD</span><h1>你好，我是不怡大人。</h1><p>记录学习的收获，收藏生活的小美好。<br>在喜欢的天蓝色里，慢慢成为自己。</p></div></div>
-              <div class="tg-profile-bottom"><div class="tg-tags"><span class="tg-tag"><Icon name="book" size={16}/>学习笔记</span><span class="tg-tag"><Icon name="flower" size={16}/>生活记录</span><span class="tg-tag"><Icon name="music" size={16}/>洛天依</span></div><a class="tg-text-button cursor-interaction" href="/about/">多了解我一点</a></div>
+              <div class="tg-profile-top"><Avatar/><div><span class="tg-kicker">WELCOME TO MY LITTLE WORLD</span><h1>不怡大人•喵喵</h1><p>我是不怡大人，也可以叫我不怡喵。<br>不怡喵~世界第一可爱☆</p></div></div>
+              <div class="tg-profile-bottom"><div class="tg-tags"><span class="tg-tag">ACM</span><span class="tg-tag">洛天依</span><span class="tg-tag">游戏</span><span class="tg-tag">动漫</span></div><a class="tg-text-button cursor-interaction" href="/about/">多了解我一点</a></div>
             </section>
-            <section class="tg-glass tg-theme-art" aria-label="洛天依蓝白主题装饰"><div class="tg-theme-copy"><span class="tg-kicker">LUO TIANYI</span><h2>把平凡的日子，<br>写成自己的旋律。</h2><span class="tg-caption">慢慢学习 · 好好生活</span></div>{themeImages.themeArt ? <img class="theme-portrait" src={themeImages.themeArt} alt="洛天依主题插画"/> : <div class="tg-disc" aria-hidden="true"></div>}</section>
+            <section class="tg-glass tg-theme-art" aria-label="洛天依蓝白主题装饰"><div class="tg-theme-copy"><span class="tg-kicker">LUO TIANYI</span><h2>华风夏韵，洛水天依</h2><span class="tg-caption">愿歌声与热爱，始终相伴。</span></div>{themeImages.themeArt ? <img class="theme-portrait" src={themeImages.themeArt} alt="洛天依主题插画"/> : <div class="tg-disc" aria-hidden="true"></div>}</section>
           </div>
-          <div class="tg-welcome-line"><span><Icon name="star" size={16}/>不用急着抵达，每一小步都算数。</span><span>LEARNING · CREATING · LIVING</span></div>
+          <div class="tg-welcome-line"><span><Icon name="star" size={16}/>世间美好转瞬即逝，唯有回忆永远璀璨。</span><span>LEARNING · CREATING · LIVING</span></div>
           <div class="tg-grid">
             {featured ? <FeaturePost post={featured}/> : <section class="tg-glass tg-feature-body"><h2>新的笔记，慢慢积累。</h2><a href="/articles/">查看文章</a></section>}
             <div class="tg-home-right"><section class="tg-glass tg-life-entry"><div><span class="tg-kicker">LIFE, IN LITTLE MOMENTS</span><h2>生活里的小小片段</h2><p>把日常写下来，<br>也给喜欢的风景留一个位置。</p></div>{themeImages.lifePhoto ? <img class="tg-life-photo" src={themeImages.lifePhoto} alt="生活记录照片"/> : <div class="tg-landscape tg-life-photo" aria-hidden="true"></div>}<a class="tg-text-button cursor-interaction" href="/life/">走进生活记录</a></section><section class="tg-glass tg-project-entry"><div class="tg-project-symbol"><Icon name="project" size={16}/></div><div><span class="tg-kicker">THINGS I MAKE</span><h3>一个慢慢生长的个人网站</h3><p>从一页记录，到自己的小小世界。</p></div><a class="tg-text-button cursor-interaction" href="/projects/">看看我的项目</a></section></div>

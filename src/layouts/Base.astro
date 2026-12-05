@@ -37,11 +37,11 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <div class="tg-shell">
     <header class="tg-glass tg-nav-shell">
         <a class="tg-brand" href="/" aria-label={`${site.title}首页`}>
-          <span class="tg-brand-logo"><Icon name="music" size={20} /></span>
           <span><strong>{site.title}</strong><small>UNHAPPYLORD · LITTLE HOME</small></span>
         </a>
         <nav class="tg-nav" aria-label="五个主要模块">
           {navigation.map((item) => <a href={item.href} aria-current={activeSection === item.href ? 'page' : undefined}>{item.label}</a>)}
+          <a class="tg-github-link" href="https://github.com/unhappylord/unhappylord.github.io" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看博客项目（新标签页打开）" title="查看 GitHub 项目"><Icon name="github" size={20} /></a>
         </nav>
     </header>
     <main id="main"><slot /></main>
