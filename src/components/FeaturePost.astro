@@ -5,6 +5,6 @@ interface Props { post: Post; }
 const { post } = Astro.props;
 ---
 <article class="tg-glass tg-feature-article">
-  <div class="tg-landscape tg-feature-cover" aria-hidden="true"><span class="tg-tag">最新文章 · 学习笔记</span><span class="tg-cover-word">NOTEBOOK</span></div>
-  <div class="tg-feature-body"><div><div class="tg-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span>{readingTime(post.body)} 分钟阅读</span>{post.data.example && <span>写作示例</span>}</div><h2><a href={postUrl(post)}>{post.data.title}</a></h2><p>{post.data.description}</p></div><div class="tg-feature-footer"><small>#{post.data.tags[0] || '学习'}</small><a class="tg-text-button" href={postUrl(post)}>翻开这篇笔记</a></div></div>
+  <div class="tg-landscape tg-feature-cover" aria-hidden="true"><span class="tg-tag">最新文章 · {post.data.category}</span><span class="tg-cover-word">NOTEBOOK</span></div>
+  <div class="tg-feature-body"><div><div class="tg-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span>{readingTime(post.body)} 分钟阅读</span>{post.data.example && <span>写作示例</span>}</div><h2><a href={postUrl(post)}>{post.data.title}</a></h2><p>{post.data.description}</p></div><div class="tg-feature-footer"><small>#{post.data.tags[0] || post.data.category}</small><a class="tg-text-button" href={postUrl(post)}>阅读全文</a></div></div>
 </article>
