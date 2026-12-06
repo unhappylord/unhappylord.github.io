@@ -4,6 +4,7 @@ description: "不用等到特别的一天。一个看到的画面、一点当下
 date: 2026-12-02
 category: "生活记录"
 tags: ["日常记录", "写作灵感"]
+draft: true
 example: true
 ---
 
