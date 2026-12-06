@@ -85,6 +85,9 @@
     #tianyi-glass-blog .tg-page-heading h1 { font-family:"Songti SC","SimSun",serif; font-size:34px; line-height:1.55; font-weight:650; margin:5px 0 8px; }
     #tianyi-glass-blog .tg-page-heading p { font-size:14px; color:#476e88; line-height:1.9; }
     #tianyi-glass-blog .tg-project-card { overflow:clip; }
+    #tianyi-glass-blog .tg-project-card.has-project-image { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+    #tianyi-glass-blog .tg-project-media { position:relative; min-width:0; min-height:260px; overflow:hidden; border-left:1px solid #ffffffb3; }
+    #tianyi-glass-blog .tg-project-media img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
     #tianyi-glass-blog .tg-project-visual { height:230px; display:flex; align-items:center; justify-content:center; padding:28px; background:linear-gradient(130deg,#d8f2ff80,#b8dbef85); border-bottom:1px solid #fff; }
     #tianyi-glass-blog .tg-mini-site { width:min(390px,100%); background:#ffffffbf; border:1px solid #fff; border-radius:13px; padding:15px; box-shadow:0 14px 28px #174b6f10; transform:rotate(-3deg); }
     #tianyi-glass-blog .tg-mini-bar { display:flex; gap:4px; margin-bottom:12px; }
@@ -93,9 +96,9 @@
     #tianyi-glass-blog .tg-mini-copy { background:#e7f7ff; border-radius:7px; padding:12px; font-size:13px; color:#37708e; line-height:1.8; }
     #tianyi-glass-blog .tg-mini-copy b { font-size:17px; display:block; margin-bottom:6px; font-family:serif; }
     #tianyi-glass-blog .tg-mini-art { background:linear-gradient(140deg,#f4fcff,#a7d5ed); border-radius:7px; display:grid; place-items:center; color:#448cad; font-family:serif; font-size:35px; }
-    #tianyi-glass-blog .tg-project-info { padding:28px; }
+    #tianyi-glass-blog .tg-project-info { padding:28px; min-width:0; overflow-wrap:anywhere; }
     #tianyi-glass-blog .tg-project-info h2 { font-size:25px; line-height:1.6; font-weight:650; margin:13px 0 12px; }
-    #tianyi-glass-blog .tg-project-info p { font-size:15px; line-height:2; color:var(--tg-muted); max-width:660px; }
+    #tianyi-glass-blog .tg-project-info p { font-size:15px; line-height:2; color:var(--tg-muted); }
     #tianyi-glass-blog .tg-project-actions { margin-top:23px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
     #tianyi-glass-blog .tg-primary,#tianyi-glass-blog .tg-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:10px 15px; border-radius:11px; border:1px solid #bde2f4; font-size:12px; }
     #tianyi-glass-blog .tg-primary { background:#126e9b; border-color:#126e9b; color:#fff; }
@@ -232,6 +235,8 @@
       #tianyi-glass-blog .tg-page-heading p { font-size:14px; }
       #tianyi-glass-blog .tg-project-visual { height:200px; padding:20px; }
       #tianyi-glass-blog .tg-project-info { padding:23px 20px; }
+      #tianyi-glass-blog .tg-project-card.has-project-image { grid-template-columns:minmax(0,1fr); }
+      #tianyi-glass-blog .tg-project-media { min-height:0; height:220px; border-left:0; border-top:1px solid #ffffffb3; }
       #tianyi-glass-blog .tg-project-info h2 { font-size:24px; }
       #tianyi-glass-blog .tg-section-intro { gap:14px; }
       #tianyi-glass-blog .tg-search { max-width:none; flex-basis:100%; }

@@ -4,4 +4,4 @@ import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).filter(post => post.data.category === '学习笔记');
 ---
-<Base title="文章"><section class="tg-subpage"><header class="tg-page-heading"><span class="tg-kicker">NOTES &amp; IDEAS</span><h1>文章</h1><p>把学到的知识整理清楚，也把思考的过程留下来。</p></header><PostList posts={posts} filterCategories={false}/></section></Base>
+<Base title="文章"><section class="tg-subpage"><header class="tg-page-heading"><span class="tg-kicker">NOTES &amp; IDEAS</span><h1>文章</h1><p>主要为算法竞赛相关的文章</p></header><PostList posts={posts} filterCategories={false}/></section></Base>

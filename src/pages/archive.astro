@@ -6,6 +6,6 @@ import { getPosts } from '../lib/posts';
 const posts = await getPosts();
 ---
 <Base title="文章归档" description="不怡大人的学习笔记与生活记录，按时间慢慢收藏。">
-  <header class="page-heading"><span class="page-icon"><Icon name="book" size={28}/></span><p class="eyebrow">A LITTLE COLLECTION</p><h1>写过的，都会留下。</h1><p>学习的收获、生活的片段，都在这里。</p></header>
+  <header class="page-heading"><span class="page-icon"><Icon name="book" size={28}/></span><p class="eyebrow">A LITTLE COLLECTION</p><h1>文章归档</h1><p>写过的文章，都在这里。</p></header>
   <div class="archive-container"><PostList posts={posts}/></div>
 </Base>

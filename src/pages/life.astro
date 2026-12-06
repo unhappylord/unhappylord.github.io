@@ -7,13 +7,13 @@ const posts = (await getPosts()).filter(post => post.data.category === '生活�
 ---
 <Base title="生活">
   <section class="tg-subpage">
-    <header class="tg-page-heading"><span class="tg-kicker">LIFE, IN LITTLE MOMENTS</span><h1>生活</h1><p>一些日常，一点心情，还有值得收藏的小小瞬间。</p></header>
+    <header class="tg-page-heading"><span class="tg-kicker">LIFE, IN LITTLE MOMENTS</span><h1>生活</h1><p>看看这家伙最近都干了些什么......</p></header>
     <div class="tg-life-layout">
       <section class="tg-life-records" aria-label="生活记录">
         <h2>最近的日常</h2>
         <PostList posts={posts} filterCategories={false}/>
       </section>
-      <aside class="tg-glass tg-life-pictures">{themeImages.lifePhoto ? <img class="life-photo-full" src={themeImages.lifePhoto} alt="生活记录照片"/> : <div class="tg-landscape" aria-hidden="true"></div>}<h3>把喜欢的风景留下。</h3><p>不用等到特别的一天，<br/>平凡的日子也有值得收藏的光。</p></aside>
+      <aside class="tg-glass tg-life-pictures">{themeImages.lifePhoto ? <img class="life-photo-full" src={themeImages.lifePhoto} alt="生活记录照片"/> : <div class="tg-landscape" aria-hidden="true"></div>}<h3>可爱即正义！</h3><p>不怡喵~世界第一可爱☆</p></aside>
     </div>
   </section>
 </Base>
