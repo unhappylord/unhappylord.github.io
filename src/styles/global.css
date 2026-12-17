@@ -357,9 +357,20 @@
 #tianyi-glass-blog .article-signoff small { font-size:14px; }
 #tianyi-glass-blog .article-signoff svg { color:#359ac7; flex-shrink:0; }
 #tianyi-glass-blog .article-bottom { display:flex; gap:18px; flex-wrap:wrap; border-top:1px solid #dcebf4; padding-top:20px; font-size:14px; line-height:1.9; }
-#tianyi-glass-blog .article-toc { position:sticky; top:20px; padding:20px 16px; background:#ffffffb8; border:1px solid #fff; border-radius:18px; backdrop-filter:blur(16px); font-size:13px; }
+#tianyi-glass-blog .article-toc {
+  position:sticky; top:20px; display:flex; flex-direction:column;
+  /* 首屏给站点导航和面包屑留出空间，短目录按内容收起。 */
+  max-height:clamp(240px, 100vh - 180px, 80vh);
+  padding:20px 16px; background:#ffffffb8; border:1px solid #fff; border-radius:18px; backdrop-filter:blur(16px); font-size:13px;
+}
 #tianyi-glass-blog .article-toc p { margin-bottom:12px; font-weight:600; }
+#tianyi-glass-blog .article-toc nav {
+  min-height:0; overflow-y:auto; overscroll-behavior-y:contain; overflow-wrap:anywhere;
+  scrollbar-width:thin; scrollbar-color:#78b9d9 transparent;
+}
 #tianyi-glass-blog .article-toc a { display:block; color:#50748d; line-height:1.8; padding:7px 0; }
+#tianyi-glass-blog .article-toc nav a:focus-visible { outline-offset:-3px; }
+#tianyi-glass-blog .article-toc .back-top { margin-top:8px; }
 #tianyi-glass-blog .article-toc .indent { padding-left:10px; }
 #tianyi-glass-blog .not-found { text-align:center; padding:65px 20px; background:#ffffffb8; border-radius:24px; line-height:2; }
 #tianyi-glass-blog .not-found h1 { margin:20px 0; }
