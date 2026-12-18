@@ -20,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/jpeg" href="/images/avatar.jpg" />
+    <link rel="icon" type="image/jpeg" href="/images/site/avatar.jpg" />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content={site.title} />
@@ -39,7 +39,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
         <a class="tg-brand" href="/" aria-label={`${site.title}首页`}>
           <span><strong>{site.title}</strong><small>UNHAPPYLORD · LITTLE HOME</small></span>
         </a>
-        <nav class="tg-nav" aria-label="五个主要模块">
+        <nav class="tg-nav" aria-label="网站主导航">
           {navigation.map((item) => <a href={item.href} aria-current={activeSection === item.href ? 'page' : undefined}>{item.label}</a>)}
           <a class="tg-github-link" href="https://github.com/unhappylord/unhappylord.github.io" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看博客项目（新标签页打开）" title="查看 GitHub 项目"><Icon name="github" size={20} /></a>
         </nav>

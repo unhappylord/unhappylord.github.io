@@ -8,6 +8,8 @@ export async function getPosts() {
   )).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
 }
 export const postUrl = (post: Post) => `/posts/${post.id.split('/').map(encodeURIComponent).join('/')}/`;
+export const isShuoshuo = (post: Post) => post.data.type === 'shuoshuo';
+export const postSection = (post: Post) => isShuoshuo(post) ? { label: '说说', url: '/shuoshuo/' } : { label: '归档', url: '/archive/' };
 export const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Shanghai',
 }).format(date).replaceAll('/', '.');

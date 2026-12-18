@@ -2,7 +2,7 @@
 title: "一份可以反复使用的学习笔记模板"
 description: "从一个问题开始，用自己的话解释，再留下例子和疑问。让笔记成为下一次学习的起点。"
 date: 2026-12-03
-category: "学习笔记"
+type: "article"
 tags: ["笔记方法", "学习"]
 example: true
 draft: true

@@ -78,27 +78,46 @@ git push origin main
 ## 写一篇新文章
 
 ```powershell
-npm.cmd run new:post -- my-first-note "我的第一篇学习笔记" "学习笔记"
+npm.cmd run new:post -- my-first-note "我的第一篇文章" article ACM 算法
 ```
 
-生活记录则把分类改为 `生活记录`。命令会创建 `src/content/posts/my-first-note.md`，同名文件不会被覆盖。
+命令会创建 `src/content/posts/my-first-note.md`，同名文件不会被覆盖。最后的 `ACM 算法` 是两个自定义标签，可以按需要更换、增减。创建说说时使用 `npm.cmd run new:post -- my-daily-note "今天的小事" shuoshuo 日常`。
 
 ```yaml
 ---
-title: "我的第一篇学习笔记"
+title: "我的第一篇文章"
 description: "一句话简介。"
 date: 2026-12-04
-category: "学习笔记"
+type: "article"
 tags: ["学习", "笔记"]
 draft: true
 ---
 ```
 
-下方用 Markdown 写正文。确认完成后，将 `draft` 改为 `false`，提交并推送到 `main` 分支，网站会自动更新。草稿和未来日期的文章不会生成公开页面；未来文章需要在日期到达后再次触发部署。
+下方用 Markdown 写正文。`type: "article"` 放入归档，`type: "shuoshuo"` 放入说说，不填写时默认放入归档。`tags` 由写作者填写，归档会自动汇总已发布文章的标签供读者筛选，一篇文章可以同时属于多个标签，无标签文章仍显示在「全部」中。
+
+确认完成后，将 `draft` 改为 `false`，提交并推送到 `main` 分支，网站会自动更新。草稿和未来日期的文章不会生成公开页面；未来文章需要在日期到达后再次触发部署。
 
 也可以直接在 GitHub 网页中创建、修改文章，不需要在本地运行网站。发布前请查看 Pages 构建结果。日期按北京时间理解，建议统一使用 `YYYY-MM-DD`。`draft: true` 只控制网页是否生成；公开仓库中的 Markdown 源文件仍然可见，私人草稿请保存在仓库外。
 
-图片放到 `public/images/`，文章中这样引用：`![图片说明](/images/my-photo.jpg)`。图片需要自行提供，建议上传前压缩。
+每篇文章的图片集中放在 `public/images/posts/文章文件名/`。例如 `my-first-note.md` 的图片放在 `public/images/posts/my-first-note/`，正文写作 `![图片说明](/images/posts/my-first-note/my-photo.jpg)`，封面也使用该目录下的路径。
+
+图片目录按用途整理如下。
+
+```text
+public/images/
+├── backgrounds/                 # 首页背景轮播图，1～9 按配置顺序播放
+├── site/                        # 头像、主题插画
+└── posts/
+    ├── acm-memory/              # ACM 退役回忆录
+    ├── my-first-note/           # 第一篇文章
+    ├── 2026-multi-school-notes/ # 牛客杭电补题速记
+    ├── lca-notes/               # LCA 笔记
+    ├── linear-basis-notes/      # 线性基笔记
+    └── moon-xor/                # 月球异或
+```
+
+相册可直接引用文章目录里的图片。仅用于相册的新照片，可以放在 `public/images/albums/相册名/`。图片需要自行提供，建议上传前压缩。
 
 ## 修改样式和网站信息
 
@@ -112,11 +131,11 @@ draft: true
 | 公共页头、页脚、SEO 信息       | `src/layouts/Base.astro`        |
 | 文章页面                       | `src/pages/posts/[...id].astro` |
 
-文章和外观独立存放，更换样式不需要改写 Markdown。配色首先修改 `theme.css` 中的变量，部分插画颜色和装饰性背景需要同步调整组件和 `global.css`。调整分类需要同时修改 `src/config.ts` 和 `src/content.config.ts`。
+文章和外观独立存放，更换样式不需要改写 Markdown。配色首先修改 `theme.css` 中的变量，部分插画颜色和装饰性背景需要同步调整组件和 `global.css`。修改文章标签只需要编辑该 Markdown 文件的 `tags`。
 
 ## 已包含
 
-- 响应式布局、分类筛选、标题/简介/标签搜索。
+- 响应式布局、归档标签筛选、标题/简介/标签搜索。
 - Markdown 文章、代码高亮、自动目录、阅读时间、草稿过滤。
 - RSS：`/rss.xml`；站点地图：`/sitemap.xml`；自定义 404。
 - GitHub Actions 自动检查、构建和发布。
@@ -125,14 +144,31 @@ draft: true
 
 ## 蓝白毛玻璃主题
 
-顶部副标题为 `UNHAPPYLORD · LITTLE HOME`。五个主要模块为首页、项目、文章、生活、关于我；原 `/archive/` 仍保留全部文章归档。
+顶部副标题为 `UNHAPPYLORD · LITTLE HOME`。导航依次为首页、项目、归档、说说、相册、关于和 GitHub 项目图标。归档网址为 `/archive/`，说说网址为 `/shuoshuo/`。相册网址为 `/album/`，点击相册封面进入该相册的照片页。旧 `/articles/` 和 `/life/` 页面已移除，文章详情仍沿用 `/posts/文件名/`。
 
-- 首页按文章日期展示所有分类中最新发布的一篇文章，卡片分类随文章更新；文章模块只展示学习笔记，生活模块展示生活记录。草稿和未来日期的文章不会展示。
+相册集在 `src/config.ts` 的 `albums` 数组中维护。复制一个相册对象，就能增加一个相册集。下面的对象需要填入该数组中，图片提前放到 `public/images/albums/my-trip/` 下。
+
+```ts
+{
+  slug: 'my-trip',
+  title: '旅行相册',
+  description: '旅行中留下的照片。',
+  cover: '/images/albums/my-trip/cover.jpg',
+  photos: [
+    { src: '/images/albums/my-trip/1.jpg', caption: '第一张照片的图注' },
+    { src: '/images/albums/my-trip/2.jpg', caption: '第二张照片的图注' },
+  ],
+},
+```
+
+`slug` 使用不重复的小写英文、数字和短横线，对应相册网址 `/album/my-trip/`。`cover` 可省略，默认取第一张照片作为封面。`photos` 中可以继续追加照片，按数组顺序展示。`caption` 是可选的图片替代文本，照片数量自动统计。相册列表采用叠放照片封面，支持按名称和描述搜索。照片页按配置顺序从左到右排列，点击图片打开大图预览，可用前后按钮或键盘左右键切换，按 Esc 关闭，预览中也可打开原图。相册可填写 `date: '2026-12-18'` 这样的发布日期，首页按日期选择最新相册。未填写日期的相册按配置顺序排列，全部未填写时取第一本。
+
+- 首页下方左侧展示最新相册，右侧上下展示最新文章、最新说说。相册封面每 5 秒轮播当前相册集内的照片，下方展示相册名称、简介、照片数量和入口，填写发布日期后也会显示日期。文章和说说各自按发布日期取最新一篇，草稿和未来日期内容不会展示。归档和说说使用卡片网格，电脑端每行三篇，平板端两篇，手机端一篇，按时间倒序排列。
 - 项目页内容在 `src/pages/projects.astro` 中修改；顶部 `projectImage` 留空时文字铺满整行，填写 `/images/project.jpg` 等图片路径后使用左文右图布局，手机端改为上下排列。图片放在 `public/images/` 下。
-- 每篇文章可以在开头的两条 `---` 之间选填 `cover: "/images/first-post-cover.jpg"` 设置首页和文章列表卡片的封面，图片放入 `public/images/`。封面保持比例、居中裁切铺满；未填写或留空时，文章、归档和生活页使用清爽文字卡片，展示分类、标签、标题、摘要及阅读全文入口，首页保留默认装饰。列表封面可点击进入文章，手机端显示在卡片顶部。
-- 背景图片放在 `public/images/`，在 `src/config.ts` 的 `backgroundSlideshow.images` 中按播放顺序填写路径（例如 `/images/1.jpg`），注意 `.jpg`、`.jpeg`、`.png` 后缀与实际文件一致。当前 9 张图片按新文件名 1→9 循环，每 12 秒切换，淡入淡出 1.5 秒；分别修改 `intervalMs`、`fadeMs` 即可调整时间，单位为毫秒。
+- 每篇文章可以在开头的两条 `---` 之间选填 `cover: "/images/first-post-cover.jpg"` 设置首页和文章列表卡片的封面，图片放入 `public/images/`。封面保持比例、居中裁切铺满。未填写或留空时，归档和说说页使用清爽文字卡片，展示标签、标题、摘要及阅读全文入口，首页保留默认装饰。列表封面可点击进入文章，手机端显示在卡片顶部。
+- 背景图片放在 `public/images/backgrounds/`，在 `src/config.ts` 的 `backgroundSlideshow.images` 中按播放顺序填写路径（例如 `/images/backgrounds/1.jpg`），注意 `.jpg`、`.jpeg`、`.png` 后缀与实际文件一致。当前 9 张图片按新文件名 1→9 循环，每 12 秒切换，淡入淡出 1.5 秒；分别修改 `intervalMs`、`fadeMs` 即可调整时间，单位为毫秒。
 - 背景固定在屏幕上、居中保持比例并裁切铺满。只预先加载下一张，加载成功后才切换；图片失败时跳过，切到其他标签页时暂停，系统开启“减少动态效果”时保持静态背景。
-- 站内导航使用 Astro ClientRouter，背景元素通过 `transition:persist` 跨页面保留。切换首页、项目、文章、生活、关于我以及浏览器前进/后退时，当前图片和轮播计时继续运行；手动刷新页面会重新开始播放。文章列表通过 `astro:page-load` 初始化，站内切换后搜索与分类筛选仍然可用。
+- 站内导航使用 Astro ClientRouter，背景元素通过 `transition:persist` 跨页面保留。切换首页、项目、归档、说说、关于以及浏览器前进/后退时，当前图片和轮播计时继续运行。手动刷新页面会重新开始播放。列表通过 `astro:page-load` 初始化，站内切换后搜索与标签筛选仍然可用。
 - 清空轮播列表后，会使用 `themeImages.wallpaper` 中的单张壁纸；两处都留空则使用蓝白装饰背景。主题插画、头像和生活照片仍在 `themeImages` 设置。
 - 修改 `src/styles/theme.css` 中的变量，可以调整蓝色、背景虚化、卡片透明度与圆角。
 - 背景目前轻微虚化 `4px`，修改 `--home-background-blur` 可以调整程度，`0px` 表示清晰原图。

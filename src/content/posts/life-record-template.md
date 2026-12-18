@@ -2,7 +2,7 @@
 title: "生活记录，可以从一件小事开始"
 description: "不用等到特别的一天。一个看到的画面、一点当下的感受，就足够成为记录的开头。"
 date: 2026-12-02
-category: "生活记录"
+type: "shuoshuo"
 tags: ["日常记录", "写作灵感"]
 draft: true
 example: true

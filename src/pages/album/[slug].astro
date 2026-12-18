@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import { albums, type Album } from '../../config';
+
+export function getStaticPaths() {
+  return albums.map(album => ({
+    params: { slug: album.slug },
+    props: { album },
+  }));
+}
+
+interface Props { album: Album; }
+const { album } = Astro.props;
+---
+<Base title={album.title} description={album.description} activeSection="/album/">
+  <section class="tg-subpage">
+    <nav class="article-breadcrumb" aria-label="相册路径"><a href="/album/">全部相册</a><span aria-hidden="true">/</span><span>{album.title}</span></nav>
+    <header class="tg-page-heading">
+      <h1>{album.title}</h1>
+      {album.description && <p>{album.description}</p>}
+      <p>{album.photos.length} 张照片</p>
+    </header>
+    {album.photos.length ? (
+      <ul class="photo-grid" data-photo-gallery>
+        {album.photos.map(({ src, caption }, index) => (
+          <li class="tg-glass">
+            <figure>
+              <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`查看原图：${caption || `${album.title}第 ${index + 1} 张照片`}（新标签页）`}>
+                <img src={src} alt={caption || `${album.title}第 ${index + 1} 张照片`} width="1600" height="1000" loading="lazy" decoding="async" />
+              </a>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="empty-state">这个相册还没有照片。</p>}
+  </section>
+  <dialog class="photo-viewer" data-photo-viewer aria-label="照片大图预览">
+    <div class="viewer-toolbar">
+      <a data-viewer-original target="_blank" rel="noopener noreferrer">打开原图</a>
+      <button type="button" data-viewer-close aria-label="关闭大图">×</button>
+    </div>
+    <div class="viewer-stage">
+      <button type="button" data-viewer-previous aria-label="上一张照片">‹</button>
+      <div class="viewer-picture">
+        <p data-viewer-loading role="status">加载中…</p>
+        <img data-viewer-image alt="" hidden />
+      </div>
+      <button type="button" data-viewer-next aria-label="下一张照片">›</button>
+    </div>
+    <p class="viewer-count" data-viewer-count aria-live="polite"></p>
+  </dialog>
+</Base>
+
+<style>
+  .photo-grid { list-style:none; margin:0; padding:0; display:grid; gap:18px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .photo-grid li { padding:5px; min-width:0; transition:transform .2s ease; }
+  .photo-grid figure { margin: 0; }
+  .photo-grid a { display:block; border-radius:18px; overflow:hidden; cursor:zoom-in; }
+  .photo-grid img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:18px; }
+  .photo-grid li:hover { transform:translateY(-3px); }
+  .photo-viewer { width:100vw; max-width:none; height:100dvh; max-height:none; margin:0; padding:18px 24px; border:0; color:#fff; background:#071725f5; box-sizing:border-box; }
+  .photo-viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:12px; }
+  .photo-viewer::backdrop { background:#071725e8; backdrop-filter:blur(12px); }
+  .viewer-toolbar { display:flex; align-items:center; justify-content:flex-end; gap:20px; }
+  #tianyi-glass-blog .viewer-toolbar a { color:#d9f2ff; font-size:14px; }
+  #tianyi-glass-blog .photo-viewer button { border:1px solid #ffffff40; border-radius:50%; background:#ffffff14; color:#fff; width:44px; height:44px; font:32px/1 system-ui; cursor:pointer; flex-shrink:0; }
+  .photo-viewer button:focus-visible, .viewer-toolbar a:focus-visible { outline:3px solid #66ccff; outline-offset:3px; }
+  .viewer-stage { display:flex; align-items:center; gap:16px; min-height:0; }
+  .viewer-picture { position:relative; display:flex; flex:1; justify-content:center; align-items:center; min-width:0; height:100%; }
+  .viewer-picture img { max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; }
+  .viewer-picture p { position:absolute; color:#d9f2ff; }
+  .viewer-count { margin:0; text-align:center; font-size:14px; color:#d9f2ff; }
+  @media(max-width:900px) { .photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:600px) {
+    .photo-grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+    .photo-viewer { padding:12px; }
+    .viewer-stage { gap:6px; }
+    #tianyi-glass-blog .viewer-stage button { width:34px; height:34px; font-size:26px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .photo-grid li { transition:none; } }
+</style>
+
+<script>
+  let cleanupPhotoViewer = () => {};
+
+  function initializePhotoViewer() {
+    cleanupPhotoViewer();
+    const gallery = document.querySelector<HTMLElement>('[data-photo-gallery]');
+    const viewer = document.querySelector<HTMLDialogElement>('[data-photo-viewer]');
+    if (!gallery || !viewer) return;
+    const links = [...gallery.querySelectorAll<HTMLAnchorElement>('a')];
+    const image = viewer.querySelector<HTMLImageElement>('[data-viewer-image]')!;
+    const loading = viewer.querySelector<HTMLElement>('[data-viewer-loading]')!;
+    const counter = viewer.querySelector<HTMLElement>('[data-viewer-count]')!;
+    const original = viewer.querySelector<HTMLAnchorElement>('[data-viewer-original]')!;
+    const previous = viewer.querySelector<HTMLButtonElement>('[data-viewer-previous]')!;
+    const next = viewer.querySelector<HTMLButtonElement>('[data-viewer-next]')!;
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    let current = 0;
+    let savedOverflow: string | undefined;
+
+    function restoreScroll() {
+      if (savedOverflow !== undefined) {
+        document.documentElement.style.overflow = savedOverflow;
+        savedOverflow = undefined;
+      }
+    }
+
+    function show(index: number) {
+      current = (index + links.length) % links.length;
+      image.hidden = true;
+      loading.hidden = false;
+      loading.textContent = '加载中…';
+      image.alt = `第 ${current + 1} 张照片`;
+      image.src = links[current].href;
+      original.href = links[current].href;
+      counter.textContent = `${current + 1} / ${links.length}`;
+      if (!viewer!.open) {
+        savedOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+        viewer!.showModal();
+      }
+    }
+
+    links.forEach((link, index) => link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(index);
+    }, options));
+    image.addEventListener('load', () => { loading.hidden = true; image.hidden = false; }, options);
+    image.addEventListener('error', () => { loading.textContent = '照片加载失败，可尝试打开原图。'; }, options);
+    previous.hidden = next.hidden = links.length < 2;
+    previous.addEventListener('click', () => show(current - 1), options);
+    next.addEventListener('click', () => show(current + 1), options);
+    viewer.querySelector('[data-viewer-close]')!.addEventListener('click', () => viewer.close(), options);
+    viewer.addEventListener('close', restoreScroll, options);
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); }, options);
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    }, options);
+    cleanupPhotoViewer = () => {
+      viewer.close();
+      restoreScroll();
+      listeners.abort();
+    };
+  }
+
+  initializePhotoViewer();
+  document.addEventListener('astro:page-load', initializePhotoViewer);
+  document.addEventListener('astro:before-swap', () => cleanupPhotoViewer());
+</script>

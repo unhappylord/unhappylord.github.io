@@ -2,7 +2,7 @@
 title: "你好，这里是不怡大人的小小世界"
 description: "给学习的收获一个落脚点，也给生活的片段留一个小角落。很高兴在这里遇见你。"
 date: 2026-12-04
-category: "生活记录"
+type: "shuoshuo"
 tags: ["新的开始", "关于本站"]
 draft: true
 ---

@@ -2,7 +2,7 @@
 title: "最近公共祖先LCA详解"
 description: "从朴素暴力到在线倍增，理解最近公共祖先的求解思路、预处理步骤和 C++ 模板。"
 date: 2026-12-06
-category: "学习笔记"
+type: "article"
 tags: ["ACM", "LCA", "树", "倍增"]
 draft: false
 ---

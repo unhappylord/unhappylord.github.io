@@ -2,9 +2,9 @@
 title: "欢迎来到「不怡の小屋」"
 description: "记录我的第一篇文章"
 date: 2026-12-06
-category: "生活记录"
+type: "shuoshuo"
 tags: ["新的开始", "关于我"]
-cover: "/images/唯独.jpg"
+cover: "/images/posts/my-first-note/唯独.jpg"
 draft: false
 ---
 
@@ -39,7 +39,7 @@ Ciallo～(∠・ω< )⌒☆ 欢迎来到「**不怡の小屋**」！
 | 2025-11    | ICPC 沈阳区域赛              | 铜牌 |
 | 2025-10    | ICPC 西安区域赛              | 铜牌 |
 
-![奖牌](/images/奖牌.jpg)
+![奖牌](/images/posts/my-first-note/奖牌.jpg)
 
 Codeforces：unhappylord
 
@@ -49,7 +49,7 @@ Codeforces：unhappylord
 
 至于为什么是大起大落...
 
-![Codeforces](/images/大起大落的Codeforces之旅.jpg)
+![Codeforces](/images/posts/my-first-note/大起大落的Codeforces之旅.jpg)
 
 本人在Codeforces卡了一年，打到退役依旧蓝名，最高rating为1888，鉴定为菜（悲）。
 
@@ -65,19 +65,19 @@ Codeforces：unhappylord
 
 温馨治愈，高燃战斗，老东西真可爱😍
 
-![葬送的芙莉莲](/images/葬送的芙莉莲.jpg)
+![葬送的芙莉莲](/images/posts/my-first-note/葬送的芙莉莲.jpg)
 
 **2.间谍过家家**
 
 日常搞笑，非常下饭
 
-![间谍过家家](/images/间谍过家家.jpg)
+![间谍过家家](/images/posts/my-first-note/间谍过家家.jpg)
 
 **3.路人女主的养成方法**
 
 校园恋爱番，傲娇腹黑天然呆组合
 
-![路人女主的养成方法](/images/路人女主的养成方法.jpg)
+![路人女主的养成方法](/images/posts/my-first-note/路人女主的养成方法.jpg)
 
 ## 游戏
 
@@ -91,7 +91,7 @@ Codeforces：unhappylord
 
 > 唯独那天残留在眼睑上的那道炫目光辉，我从未忘却
 
-![夏日口袋](/images/唯独.jpg)
+![夏日口袋](/images/posts/my-first-note/唯独.jpg)
 
 ## 音乐
 

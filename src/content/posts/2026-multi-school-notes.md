@@ -2,7 +2,7 @@
 title: "2026牛客杭电多校补题速记"
 description: "2026 年暑假牛客与杭电多校补题记录，整理各场题目的思路、关键代码和提交链接。"
 date: 2026-12-06
-category: "学习笔记"
+type: "article"
 tags: ["ACM", "牛客", "杭电", "多校", "补题"]
 draft: false
 ---

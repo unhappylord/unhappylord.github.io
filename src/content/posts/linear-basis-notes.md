@@ -2,7 +2,7 @@
 title: "线性基笔记"
 description: "线性基的构造与性质、异或最值和第 k 小查询，以及记录元素来源的模板与牛客例题。"
 date: 2026-12-06
-category: "学习笔记"
+type: "article"
 tags: ["ACM", "线性基", "异或", "算法"]
 draft: false
 ---
@@ -28,7 +28,7 @@ draft: false
 
 具体则表示为这样：
 
-![线性基构造示意图](/images/posts/linear-basis/construct.png)
+![线性基构造示意图](/images/posts/linear-basis-notes/construct.png)
 
 代码则表示为：
 
@@ -116,7 +116,7 @@ int qmin()
 
 我们要先对线性基做一个处理，对于每一位 `d[i]`，从 `0` 到 `i-1` 枚举每一位 `j`，如果 `d[j]` 存在并且 `d[i]` 的第 `j` 位为 1，那么让 `d[i]` 异或上 `d[j]`。处理完后，线性基中的数应该长这样：
 
-![线性基消元后的结构示意图](/images/posts/linear-basis/reduced-basis.png)
+![线性基消元后的结构示意图](/images/posts/linear-basis-notes/reduced-basis.png)
 
 最后再把新的线性基的数加到新数组 `p` 中，接下来找第 `k` 小的值时，只需要将 `k` 二进制拆分，如果 `k` 的第 `i` 位为 1，就异或上 `p[i]`。注意，不是异或上原线性基中元素 `d[i]`。
 

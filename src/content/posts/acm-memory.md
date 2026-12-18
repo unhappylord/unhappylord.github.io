@@ -1,10 +1,10 @@
 ---
 title: "ZAFU 24级ACM集训队队长退役回忆录"
 description: ""
-date: 2026-12-07
-category: "生活记录"
+date: 2026-12-17
+type: "shuoshuo"
 tags: ["ACM退役", "回忆录"]
-cover: "/images/奖牌.jpg"
+cover: "/images/posts/acm-memory/奖牌.jpg"
 draft: false
 ---
 
@@ -39,7 +39,7 @@ draft: false
 | 2026-11-15 | CCPC 荆州站                  | 银牌                     |
 | 2026-11-22 | CCPC 厦门站                  | 银牌                     |
 
-![奖牌](/images/奖牌.jpg)
+![奖牌](/images/posts/acm-memory/奖牌.jpg)
 
 Codeforces：unhappylord
 
@@ -65,11 +65,11 @@ Codeforces：unhappylord
 
 于是，从学习C语言语法到做完入队题单的150题，到国庆的时候正式入队了。
 
-![入队](/images/入队.jpg)
+![入队](/images/posts/acm-memory/入队.jpg)
 
 之后的半年都在 Acwing 上学算法基础课，我觉得我学的算是比较慢的了，不过后来打听其他人都没学过？
 
-![Acwing](/images/Acwing.jpg)
+![Acwing](/images/posts/acm-memory/Acwing.jpg)
 
 听了这里的网课，感觉对我水平的提升非常大，强烈推荐所有和我一样零基础开始学习算法的学一下这里的网课。
 
@@ -77,7 +77,7 @@ Codeforces：unhappylord
 
 十二月的新生赛，凭借之前的学习，让我在新生赛打了第二名（第一名是 **程** ）。新生赛的奖品是罗勇军老师的《算法竞赛》，内容很多很好用（虽然比赛完全没用到过）。
 
-![新生赛奖品](/images/新生赛奖品.jpg)
+![新生赛奖品](/images/posts/acm-memory/新生赛奖品.jpg)
 
 ### 寒假
 
@@ -89,13 +89,13 @@ Codeforces：unhappylord
 
 到了大一下，开学初有个蓝桥杯，当时在图书馆猛猛刷题，把蓝桥杯真题全刷了一遍，最后拿下国二。
 
-![蓝桥杯真题](/images/蓝桥杯真题.jpg)
+![蓝桥杯真题](/images/posts/acm-memory/蓝桥杯真题.jpg)
 
 这里顺便提一下
 
 我们 ACM 集训队队员在学十有自己的实验室，这里欢迎并建议集训队队员多多来实验室训练，这里不仅可以见到前辈学长学姐们，还能让自己更专注地训练。虽然但是我大一的时候比较社恐不敢来（（
 
-![ACM实验室](/images/ACM实验室.jpg)
+![ACM实验室](/images/posts/acm-memory/ACM实验室.jpg)
 
 ## 成长
 
@@ -107,9 +107,9 @@ Codeforces：unhappylord
 
 我们的队名叫 **Blessing**，据 **程** 说这是他水月雨耳机的名字。
 
-![25网络预选赛一](/images/25网络预选赛一.jpg)
+![25网络预选赛一](/images/posts/acm-memory/25网络预选赛一.jpg)
 
-![25网络预选赛二](/images/25网络预选赛二.jpg)
+![25网络预选赛二](/images/posts/acm-memory/25网络预选赛二.jpg)
 
 遥遥领先的是23级集训队队长 **超哥** 的 **天河圣芒斩** 队伍分别以 n+3 和 n+2 领先了我们学校所有人，他们的实力令我望而生畏，至今任然十分敬佩。
 
@@ -123,13 +123,13 @@ Codeforces：unhappylord
 
 奖项：铜
 
-![25西安](/images/25西安.jpg)
+![25西安](/images/posts/acm-memory/25西安.jpg)
 
 不记得具体细节了，只记得当时过完签到题后每一道题做的都很坎坷，每一道题都因为一些小细节被卡，浪费了非常多的时间，好在最后把这些小bug都解决了，最后艰难拿下铜尾。
 
 这是我的第一块区域赛奖牌，所以当时还是非常兴奋的。
 
-![25西安铜牌](/images/25西安铜牌.jpg)
+![25西安铜牌](/images/posts/acm-memory/25西安铜牌.jpg)
 
 ### 沈阳区域赛
 
@@ -141,7 +141,7 @@ Codeforces：unhappylord
 
 奖项：铜
 
-![25沈阳](/images/25沈阳.jpg)
+![25沈阳](/images/posts/acm-memory/25沈阳.jpg)
 
 我们学校以金银铜的成绩拿下这场沈阳站，见证了学长拿金牌的辉煌时刻。
 
@@ -151,7 +151,7 @@ Codeforces：unhappylord
 
 后面两个半小时一题没能写出来，还是极限铜尾。
 
-![25沈阳铜牌](/images/25沈阳铜牌.jpg)
+![25沈阳铜牌](/images/posts/acm-memory/25沈阳铜牌.jpg)
 
 到这里我大二的两场ICPC区域赛都已铜牌告终，我和 **程** 也是这一届唯二在大二拿到两个区域赛奖牌的。
 
@@ -173,9 +173,9 @@ Codeforces：unhappylord
 
 这之后，我就决定要猛猛加训了。除了上课，我的绝大多数时光都是在实验室度过的，训练量似乎比之前多了两倍。每天做的事就是来实验室做题，课上做题，晚上打Codeforces。
 
-![Codeforces千题](/images/Codeforces千题.jpg)
+![Codeforces千题](/images/posts/acm-memory/Codeforces千题.jpg)
 
-![Codeforces做题Rating](/images/Codeforces做题Rating.jpg)
+![Codeforces做题Rating](/images/posts/acm-memory/Codeforces做题Rating.jpg)
 
 然而 Codeforces 打到退役依旧蓝名，最高 Rating 为1888，鉴定为菜（悲）。
 
@@ -187,17 +187,17 @@ Codeforces：unhappylord
 
 这句话出自 Key 社的视觉小说《Summer Pocket》（夏日口袋），原话为：唯独那天残留在眼睑上的那道炫目光辉，我从未忘却。
 
-![唯独](/images/唯独.jpg)
+![唯独](/images/posts/acm-memory/唯独.jpg)
 
 ### Div 2 AK！
 
 **Div 2 AK 总榜14！今晚我就是神！**
 
-![Div2AKqq图](/images/Div2AKqq图.jpg)
+![Div2AKqq图](/images/posts/acm-memory/Div2AKqq图.jpg)
 
-![Div2AK排名](/images/Div2AK排名.jpg)
+![Div2AK排名](/images/posts/acm-memory/Div2AK排名.jpg)
 
-![赵ll对话](/images/赵ll对话.jpg)
+![赵ll对话](/images/posts/acm-memory/赵ll对话.jpg)
 
 这一幕单独拎出来说，Div 2 AK 不得不品的一环，我想整个集训队都没几个人做到过吧。
 
@@ -221,17 +221,17 @@ Codeforces：unhappylord
 
 奖项：银
 
-![浙江省赛](/images/浙江省赛.jpg)
+![浙江省赛](/images/posts/acm-memory/浙江省赛.jpg)
 
 我们学校拿了一金两银两铜的成绩，超哥再次拿下金牌，我们队也拿了银牌比较靠前的位置。
 
 赛时也是比较顺利，五题全是一发过。比较可惜的是第六道题比较简单的线段树维护DP没能想出来，当时对于DP确实比较薄弱，正因为如此，我后来开始狠狠练DP了。
 
-![浙江省赛奖牌](/images/浙江省赛奖牌.jpg)
+![浙江省赛奖牌](/images/posts/acm-memory/浙江省赛奖牌.jpg)
 
 现场拍的我的洛天依娃娃和姚神神的睦子米娃娃简直太美了，看到能治愈一整天。
 
-![洛天依与睦子米](/images/lifePhoto.jpg)
+![洛天依与睦子米](/images/posts/acm-memory/lifePhoto.jpg)
 
 ### ICPC武汉邀请赛
 
@@ -243,7 +243,7 @@ Codeforces：unhappylord
 
 奖项：金
 
-![26武汉邀请赛](/images/26武汉邀请赛.jpg)
+![26武汉邀请赛](/images/posts/acm-memory/26武汉邀请赛.jpg)
 
 作为本赛季打的第一场邀请赛，难度也比较大。
 
@@ -253,7 +253,7 @@ Codeforces：unhappylord
 
 ps：武汉邀请赛的伴手礼超级赞，每人发了一只小蒜鸟，还有一件很好看的蒜鸟短袖，把他当常服穿了。
 
-![26武汉邀请赛奖牌](/images/26武汉邀请赛奖牌.jpg)
+![26武汉邀请赛奖牌](/images/posts/acm-memory/26武汉邀请赛奖牌.jpg)
 
 ### CCPC南昌邀请赛
 
@@ -265,7 +265,7 @@ ps：武汉邀请赛的伴手礼超级赞，每人发了一只小蒜鸟，还有
 
 奖项：金
 
-![26南昌邀请赛](/images/26南昌邀请赛.jpg)
+![26南昌邀请赛](/images/posts/acm-memory/26南昌邀请赛.jpg)
 
 第二块金牌！
 
@@ -277,9 +277,9 @@ DAY 0:正赛 本来想我来写签到题的，结果队友出题都很快，直�
 
 赛后：全程拿着我的天依宝宝拍照真的超开心。wrgg滚榜超给力。学校另一只队伍铁牌第一名有点可惜。秦皇岛的六支队伍一银五铜全部拿牌，这是奖牌批发吗？还是挺不错的。
 
-![26南昌邀请赛封面](/images/26南昌邀请赛封面.jpg)
+![26南昌邀请赛封面](/images/posts/acm-memory/26南昌邀请赛封面.jpg)
 
-![26南昌邀请赛奖牌](/images/26南昌邀请赛奖牌.jpg)
+![26南昌邀请赛奖牌](/images/posts/acm-memory/26南昌邀请赛奖牌.jpg)
 
 ### 广西邀请赛
 
@@ -291,7 +291,7 @@ DAY 0:正赛 本来想我来写签到题的，结果队友出题都很快，直�
 
 奖项：金
 
-![26广西邀请赛](/images/26广西邀请赛.jpg)
+![26广西邀请赛](/images/posts/acm-memory/26广西邀请赛.jpg)
 
 三连金！
 
@@ -303,11 +303,11 @@ DAY 0:正赛 本来想我来写签到题的，结果队友出题都很快，直�
 
 这场我觉得最爽时刻是我们三个人一人过一道银牌题，我认为这是我们平时的训练磨练出的默契配合和对队友的信任。此外我们学校还有一只大一队伍也拿下了四题铜牌，未来可期啊。
 
-![26广西邀请赛奖牌](/images/26广西邀请赛奖牌.jpg)
+![26广西邀请赛奖牌](/images/posts/acm-memory/26广西邀请赛奖牌.jpg)
 
 ps：下图为群友拍的猫猫山。
 
-![广西猫猫山](/images/广西猫猫山.jpg)
+![广西猫猫山](/images/posts/acm-memory/广西猫猫山.jpg)
 
 ### 暑假
 
@@ -315,7 +315,7 @@ ps：下图为群友拍的猫猫山。
 
 最终根据自身水平把能补的题全补完了，补题速记可以看我的[上一篇文章](/posts/2026-multi-school-notes/)。
 
-![26暑假牛客](/images/26暑假牛客.jpg)
+![26暑假牛客](/images/posts/acm-memory/26暑假牛客.jpg)
 
 暑假结束后，最悲痛的事就是我的队友 **程** 因为一些原因不参加 ACM 了。当时这段时间压力非常大，我们作为一队缺少了一位强力又默契的队友，仅靠我们两个人要想拿金牌是几乎不可能的了。当时做好了最坏的打算，脑子里只有两个字：
 
@@ -331,7 +331,7 @@ ps：下图为群友拍的猫猫山。
 
 下图为 **oldyao** 早上八点半来实验室拍的照片，注意电脑下方显示当前时间为 08:23，此时已开始 vp 四个半小时。
 
-![半夜vp](/images/半夜vp.jpg)
+![半夜vp](/images/posts/acm-memory/半夜vp.jpg)
 
 然后当天还要办十月校赛......
 
@@ -347,17 +347,17 @@ ps：下图为群友拍的猫猫山。
 
 ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然而队友第六题被图论卡了，第七道是我不擅长的数学题，当时太着急了不知道要帮队友还是攻克我的短板。赛后反思一下觉得应该要相信队友，然后去开新题，没想到第八道是歪榜了的初中数学题。
 
-![26icpc网络赛1](/images/26icpc网络赛1.jpg)
+![26icpc网络赛1](/images/posts/acm-memory/26icpc网络赛1.jpg)
 
-![26icpc网络赛2](/images/26icpc网络赛2.jpg)
+![26icpc网络赛2](/images/posts/acm-memory/26icpc网络赛2.jpg)
 
-![26ccpc网络赛外榜](/images/26ccpc网络赛外榜.jpg)
+![26ccpc网络赛外榜](/images/posts/acm-memory/26ccpc网络赛外榜.jpg)
 
 ### 银河战舰·Hyper
 
 暑假结束后，我们队伍第三个人的问题困扰了我很久，在打完网络赛之后，我最终跟超哥组队了。想取一个十分强力的名字，于是队名为：
 
-![银河战舰](/images/银河战舰.jpg)
+![银河战舰](/images/posts/acm-memory/银河战舰.jpg)
 
 现在想想，这队名简直有问题！！！
 
@@ -371,19 +371,19 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 奖项：银
 
-![26成都](/images/26成都.jpg)
+![26成都](/images/posts/acm-memory/26成都.jpg)
 
-![26成都排名变化](/images/26成都排名变化.jpg)
+![26成都排名变化](/images/posts/acm-memory/26成都排名变化.jpg)
 
 作为本赛季第一场 ICPC 区域赛，结果不太理想。开局我看 M 题最短，超哥好像说贪心直接秒了，吴在看 D 模拟一遍也过了，K 题超哥说 DP 维护上下边界就好（我好像成翻译了？），前面三题手速非常快，做完来到了正式排名第11名，当时还以为要赢了。接下来是两道铜牌题，我看 C 题时间复杂度有点怪，以为暴力加剪枝能过，很快写了一版结果不是 TLE 而是 WA ？不知道是思路问题还是代码问题，想了很久没什么进展，I 题的通信构造题题目巨难理解，队友想了一会儿没想出来，超哥说他来写 C ，我回来看 I 题目反复看了一个多小时，突然想出 dfs 序，交了两发过了。现在是三个半小时61名稳银了，这时我们离金牌只差一道题，剩下的 E 是计算几何不会做，H 交互题没想法，我看了过题人数相对较少的 A 感觉像树形 DP，我和超哥各自写了一版结果都没过样例。于是这场就在一头雾水中结束了。最后67名拿下银牌。
 
 或许是之前的比赛打的太顺利了，也可能是我对我的预期太高了，这一场是我第一次感受到了比赛的失利，当时非常难受。赛后复盘发现差的这道金牌题对我来说确实不容易，这场拿银牌是无可奈何的。
 
-![26成都奖牌](/images/26成都奖牌.jpg)
+![26成都奖牌](/images/posts/acm-memory/26成都奖牌.jpg)
 
 伴手礼有个小熊猫还不错。
 
-![成都熊猫](/images/成都熊猫.jpg)
+![成都熊猫](/images/posts/acm-memory/成都熊猫.jpg)
 
 结果后来还坐了一天的火车......
 
@@ -397,19 +397,19 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 奖项：银
 
-![26武汉](/images/26武汉.jpg)
+![26武汉](/images/posts/acm-memory/26武汉.jpg)
 
 第二场ICPC打的简直拉完了。开局我一眼发现 A 纯签到直接秒了，超哥很快发现 J 是个纯贪心，但是这题坑很多交了几发都没过，我看 D 的图论想出一个 bfs，交了几发全 WA 了，后来越想越不对，于是我们写完签到题后一直在被 DJ 卡，两个小时的时候我们队甚至掉到了250名的铁牌区，天崩开局。后来 **吴** 发现只要把 bfs 改成 dfs 就对了，之后超哥过了 K 题 的 DP。我 J 想了一会儿想出一个思路过了，G 题超哥说也是 DP 在封榜后过了。还有一个小时来不及看 B 题了，由于前面罚时吃太多了，就算我们把剩下的 B 题出了也没有金，于是这场又是 5 题银牌。
 
 更加可惜的是，我们学校另一支由 **oldyao**、**赵姆** 和 **LIKI** 组成的强队卡在 DP 导致打铁了，最后我们武汉站的两支队伍全都以遗憾告终了。
 
-![26武汉奖牌](/images/26武汉奖牌.jpg)
+![26武汉奖牌](/images/posts/acm-memory/26武汉奖牌.jpg)
 
 比赛打的烂归烂，但我依旧认为武汉简直 **夯爆了**！过题发吧唧这一点就领先所有XCPC赛站了。伴手礼除了常规的小蒜鸟外，还有一件蒜鸟娘卫衣和毛巾。这审美无敌好吧。
 
-![蒜鸟娘衣服](/images/蒜鸟娘衣服.jpg)
+![蒜鸟娘衣服](/images/posts/acm-memory/蒜鸟娘衣服.jpg)
 
-![蒜鸟娘毛巾](/images/蒜鸟娘毛巾.jpg)
+![蒜鸟娘毛巾](/images/posts/acm-memory/蒜鸟娘毛巾.jpg)
 
 <p style="text-align: center; font-size: 16px; color: #7995aa; margin-top: -12px;">
   （请输入文本......）
@@ -431,9 +431,9 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 奖项：银
 
-![26荆州](/images/26荆州.jpg)
+![26荆州](/images/posts/acm-memory/26荆州.jpg)
 
-![26荆州座位](/images/26荆州座位.jpg)
+![26荆州座位](/images/posts/acm-memory/26荆州座位.jpg)
 
 <p style="text-align: center; font-size: 16px; color: #7995aa; margin-top: -12px;">
   （请输入文本......）
@@ -447,7 +447,7 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 最后又不知道为什么，在滚榜前主办方直接把榜单发到大群里了，滚榜直接变滚木。
 
-![26荆州奖牌](/images/26荆州奖牌.jpg)
+![26荆州奖牌](/images/posts/acm-memory/26荆州奖牌.jpg)
 
 ### CCPC厦门站
 
@@ -459,13 +459,13 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 奖项：银
 
-![26厦门](/images/26厦门.jpg)
+![26厦门](/images/posts/acm-memory/26厦门.jpg)
 
 从前瞻看来这场强队特别多，我们在前瞻掉到了铜牌区。
 
 开局我发现 B 是纯签到秒了，超哥说 G 很简单上机写了，这时候我想起热身赛的猜字母是 BLG ，联想到 BLG 可能是签到，于是直接看 L 发现就是一个简单模拟很快一发过了，超哥 G 交了三发发现做不了（赛后发现是道金牌题），然后我看 A 想到大范围贪心小范围暴力就可以，结果我把 - 写成 + 了 WA 了好几发看了好久才看出来，超哥说 J 是 DP 过了，剩下的题感觉了一下只有 D 最可做，想了一会发现是线段树优化 DP，代码很简洁，封榜的时候过了，然后队友再把 H 的反悔贪心过了，于是最后在 53 名银牌。
 
-![26厦门奖牌](/images/26厦门奖牌.jpg)
+![26厦门奖牌](/images/posts/acm-memory/26厦门奖牌.jpg)
 
 ## 终章
 
@@ -503,7 +503,7 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 借用一位老师的话：
 
-![LCY发言](/images/LCY发言.jpg)
+![LCY发言](/images/posts/acm-memory/LCY发言.jpg)
 
 关于训练：
 
