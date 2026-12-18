@@ -2,18 +2,44 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Avatar from '../components/Avatar.astro';
-import FeaturePost from '../components/FeaturePost.astro';
-import { getPosts, isShuoshuo, formatDate } from '../lib/posts';
+import HomeCarousel from '../components/HomeCarousel.astro';
+import { getPosts, isShuoshuo, formatDate, postUrl, readingTime, type Post } from '../lib/posts';
 import { albums, themeImages } from '../config';
+
+const limit = 5;
 const posts = await getPosts();
-const latestArticle = posts.find(post => !isShuoshuo(post));
-const latestShuoshuo = posts.find(isShuoshuo);
-const latestAlbum = [...albums].sort((a, b) =>
-  (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0)
-)[0];
-const albumCover = latestAlbum?.cover || latestAlbum?.photos[0]?.src;
-const albumImages = [...new Set(latestAlbum?.photos.map(photo => photo.src.trim()).filter(Boolean) || [])];
-if (!albumImages.length && albumCover) albumImages.push(albumCover);
+const recentAlbums = [...albums]
+  .sort((a, b) => (Date.parse(b.date || '') || 0) - (Date.parse(a.date || '') || 0))
+  .slice(0, limit)
+  .map(album => {
+    const photos = album.photos.map(photo => photo.src.trim()).filter(Boolean).slice(0, 3);
+    return {
+      title: album.title,
+      href: `/album/${album.slug}/`,
+      description: album.description,
+      date: album.date,
+      dateLabel: album.date && formatDate(new Date(album.date)),
+      detail: `${album.photos.length} 张照片`,
+      photos: photos.length ? photos : album.cover ? [album.cover] : [],
+    };
+  });
+
+const fallbackCover = recentAlbums[0]?.photos[0] || themeImages.themeArt;
+function postCard(post: Post) {
+  const cover = post.data.cover?.trim() || fallbackCover;
+  return {
+    title: post.data.title,
+    href: postUrl(post),
+    description: post.data.description,
+    date: post.data.date.toISOString(),
+    dateLabel: formatDate(post.data.date),
+    detail: `${readingTime(post.body)} 分钟阅读`,
+    example: post.data.example,
+    photos: cover ? [cover] : [],
+  };
+}
+const articles = posts.filter(post => !isShuoshuo(post)).slice(0, limit).map(postCard);
+const shuoshuo = posts.filter(isShuoshuo).slice(0, limit).map(postCard);
 ---
 <Base>
           <div class="tg-grid">
@@ -25,97 +51,10 @@ if (!albumImages.length && albumCover) albumImages.push(albumCover);
           </div>
           <div class="tg-welcome-line"><span><Icon name="star" size={16}/>世间美好转瞬即逝，唯有回忆永远璀璨。</span><span>LEARNING · CREATING · LIVING</span></div>
           <div class="tg-grid home-latest">
-              <article class="tg-glass tg-feature-article home-album">
-                <a class:list={['tg-feature-cover', albumImages.length ? 'tg-feature-photo' : 'tg-landscape']} href={latestAlbum ? `/album/${latestAlbum.slug}/` : '/album/'} aria-label={latestAlbum ? `查看相册：${latestAlbum.title}` : '查看相册'} data-album-slideshow data-images={JSON.stringify(albumImages)} data-index="0">
-                  {albumImages.length > 0 && <img class="album-slide is-active" src={albumImages[0]} alt="" loading="lazy" decoding="async" />}
-                  {albumImages.length > 1 && <img class="album-slide" alt="" decoding="async" />}
-                  <span class="tg-tag">最新相册</span>
-                </a>
-                <div class="tg-feature-body">
-                  <div>
-                    {latestAlbum ? <>
-                      <div class="tg-meta">{latestAlbum.date && <time datetime={latestAlbum.date}>{formatDate(new Date(latestAlbum.date))}</time>}<span>{latestAlbum.photos.length} 张照片</span></div>
-                      <h2><a href={`/album/${latestAlbum.slug}/`}>{latestAlbum.title}</a></h2>
-                      {latestAlbum.description && <p>{latestAlbum.description}</p>}
-                    </> : <><h2>最新相册</h2><p>还没有相册。</p></>}
-                  </div>
-                  <div class="tg-feature-footer"><a class="tg-text-button" href="/album/">全部相册</a>{latestAlbum && <a class="tg-text-button" href={`/album/${latestAlbum.slug}/`}>查看照片</a>}</div>
-                </div>
-              </article>
+            <HomeCarousel label="最新相册" items={recentAlbums} interval={5000} href="/album/" allLabel="全部相册" openLabel="查看照片" empty="还没有相册。" />
             <div class="tg-home-right">
-              {latestArticle ? <FeaturePost post={latestArticle} fallbackCover={albumImages[0] || themeImages.themeArt}/> : <section class="tg-glass tg-feature-article tg-feature-body"><h2>最新文章</h2><p>还没有发布文章。</p><a href="/archive/">查看归档</a></section>}
-              {latestShuoshuo ? <FeaturePost post={latestShuoshuo} fallbackCover={albumImages[0] || themeImages.themeArt}/> : <section class="tg-glass tg-feature-article tg-feature-body"><h2>最新说说</h2><p>还没有发布说说。</p><a href="/shuoshuo/">查看说说</a></section>}
+              <HomeCarousel label="最新文章" items={articles} href="/archive/" allLabel="文章归档" openLabel="阅读全文" empty="还没有发布文章。" />
+              <HomeCarousel label="最新说说" items={shuoshuo} href="/shuoshuo/" allLabel="全部说说" openLabel="阅读全文" empty="还没有发布说说。" />
             </div>
           </div>
-        </Base>
-
-<script>
-  let cleanupAlbumSlideshow = () => {};
-
-  function initializeAlbumSlideshow() {
-    cleanupAlbumSlideshow();
-    const root = document.querySelector<HTMLElement>('[data-album-slideshow]');
-    if (!root) return;
-    const sources: string[] = JSON.parse(root.dataset.images || '[]');
-    const layers = [...root.querySelectorAll<HTMLImageElement>('.album-slide')];
-    if (sources.length < 2) return;
-
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const listeners = new AbortController();
-    const failed = new Set<number>();
-    let current = Number(root.dataset.index || 0);
-    let active = layers.findIndex(layer => layer.classList.contains('is-active'));
-    let timer: number | undefined;
-    let disposed = false;
-    let loading = false;
-
-    function schedule() {
-      window.clearTimeout(timer);
-      if (!disposed && !document.hidden && !motion.matches) {
-        timer = window.setTimeout(advance, 5000);
-      }
-    }
-
-    async function advance() {
-      if (loading) return;
-      loading = true;
-      try {
-        for (let step = 1; step < sources.length; step++) {
-          const next = (current + step) % sources.length;
-          if (failed.has(next)) continue;
-          const incoming = layers[1 - active];
-          incoming.src = sources[next];
-          try {
-            await incoming.decode();
-          } catch {
-            failed.add(next);
-            continue;
-          }
-          if (disposed || document.hidden || motion.matches) return;
-          incoming.classList.add('is-active');
-          layers[active].classList.remove('is-active');
-          active = 1 - active;
-          current = next;
-          root!.dataset.index = String(current);
-          break;
-        }
-      } finally {
-        loading = false;
-        schedule();
-      }
-    }
-
-    cleanupAlbumSlideshow = () => {
-      disposed = true;
-      window.clearTimeout(timer);
-      listeners.abort();
-    };
-    document.addEventListener('visibilitychange', schedule, { signal: listeners.signal });
-    motion.addEventListener('change', schedule, { signal: listeners.signal });
-    schedule();
-  }
-
-  initializeAlbumSlideshow();
-  document.addEventListener('astro:page-load', initializeAlbumSlideshow);
-  document.addEventListener('astro:before-swap', () => cleanupAlbumSlideshow());
-</script>
+</Base>

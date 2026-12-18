@@ -3,7 +3,8 @@ title: "线性基——2026杭电春季联赛第三场1005月球异或"
 description: "把二进制线性基推广到三进制：月球异或的运算模拟、线性基构造与可达性查询。"
 date: 2026-12-06
 type: "article"
-tags: ["ACM", "线性基", "三进制", "杭电"]
+tags: ["ACM"]
+cover: "/images/albums/夏日口袋/䌷1.webp"
 draft: false
 ---
 

@@ -4,7 +4,7 @@ description: ""
 date: 2026-12-17
 type: "shuoshuo"
 tags: ["ACM退役", "回忆录"]
-cover: "/images/posts/acm-memory/奖牌.jpg"
+cover: "/images/posts/acm-memory/奖牌.webp"
 draft: false
 ---
 
@@ -39,7 +39,7 @@ draft: false
 | 2026-11-15 | CCPC 荆州站                  | 银牌                     |
 | 2026-11-22 | CCPC 厦门站                  | 银牌                     |
 
-![奖牌](/images/posts/acm-memory/奖牌.jpg)
+![奖牌](/images/posts/acm-memory/奖牌.webp)
 
 Codeforces：unhappylord
 
@@ -95,7 +95,7 @@ Codeforces：unhappylord
 
 我们 ACM 集训队队员在学十有自己的实验室，这里欢迎并建议集训队队员多多来实验室训练，这里不仅可以见到前辈学长学姐们，还能让自己更专注地训练。虽然但是我大一的时候比较社恐不敢来（（
 
-![ACM实验室](/images/posts/acm-memory/ACM实验室.jpg)
+![ACM实验室](/images/posts/acm-memory/ACM实验室.webp)
 
 ## 成长
 
@@ -331,7 +331,7 @@ ps：下图为群友拍的猫猫山。
 
 下图为 **oldyao** 早上八点半来实验室拍的照片，注意电脑下方显示当前时间为 08:23，此时已开始 vp 四个半小时。
 
-![半夜vp](/images/posts/acm-memory/半夜vp.jpg)
+![半夜vp](/images/posts/acm-memory/半夜vp.webp)
 
 然后当天还要办十月校赛......
 
@@ -403,13 +403,13 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 更加可惜的是，我们学校另一支由 **oldyao**、**赵姆** 和 **LIKI** 组成的强队卡在 DP 导致打铁了，最后我们武汉站的两支队伍全都以遗憾告终了。
 
-![26武汉奖牌](/images/posts/acm-memory/26武汉奖牌.jpg)
+![26武汉奖牌](/images/posts/acm-memory/26武汉奖牌.webp)
 
 比赛打的烂归烂，但我依旧认为武汉简直 **夯爆了**！过题发吧唧这一点就领先所有XCPC赛站了。伴手礼除了常规的小蒜鸟外，还有一件蒜鸟娘卫衣和毛巾。这审美无敌好吧。
 
 ![蒜鸟娘衣服](/images/posts/acm-memory/蒜鸟娘衣服.jpg)
 
-![蒜鸟娘毛巾](/images/posts/acm-memory/蒜鸟娘毛巾.jpg)
+![蒜鸟娘毛巾](/images/posts/acm-memory/蒜鸟娘毛巾.webp)
 
 <p style="text-align: center; font-size: 16px; color: #7995aa; margin-top: -12px;">
   （请输入文本......）
@@ -433,7 +433,7 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 ![26荆州](/images/posts/acm-memory/26荆州.jpg)
 
-![26荆州座位](/images/posts/acm-memory/26荆州座位.jpg)
+![26荆州座位](/images/posts/acm-memory/26荆州座位.webp)
 
 <p style="text-align: center; font-size: 16px; color: #7995aa; margin-top: -12px;">
   （请输入文本......）
@@ -465,7 +465,7 @@ ccpc网络赛前期写的特别顺利，前五题我一个人秒了四题，然�
 
 开局我发现 B 是纯签到秒了，超哥说 G 很简单上机写了，这时候我想起热身赛的猜字母是 BLG ，联想到 BLG 可能是签到，于是直接看 L 发现就是一个简单模拟很快一发过了，超哥 G 交了三发发现做不了（赛后发现是道金牌题），然后我看 A 想到大范围贪心小范围暴力就可以，结果我把 - 写成 + 了 WA 了好几发看了好久才看出来，超哥说 J 是 DP 过了，剩下的题感觉了一下只有 D 最可做，想了一会发现是线段树优化 DP，代码很简洁，封榜的时候过了，然后队友再把 H 的反悔贪心过了，于是最后在 53 名银牌。
 
-![26厦门奖牌](/images/posts/acm-memory/26厦门奖牌.jpg)
+![26厦门奖牌](/images/posts/acm-memory/26厦门奖牌.webp)
 
 ## 终章
 

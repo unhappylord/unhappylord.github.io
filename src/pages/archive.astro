@@ -5,6 +5,6 @@ import { getPosts, isShuoshuo } from '../lib/posts';
 const posts = (await getPosts()).filter(post => !isShuoshuo(post));
 ---
 <Base title="归档" description="按标签寻找感兴趣的文章，按时间收藏每一点记录。">
-  <header class="tg-page-heading"><span class="tg-kicker">A LITTLE COLLECTION</span><h1>归档</h1><p>写过的文章，按时间慢慢收藏。</p></header>
+  <header class="tg-page-heading"><span class="tg-kicker">A LITTLE COLLECTION</span><h1>归档</h1><p>主要为算法竞赛相关</p></header>
   <div class="archive-container"><PostList posts={posts}/></div>
 </Base>

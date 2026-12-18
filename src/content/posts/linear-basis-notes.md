@@ -3,7 +3,8 @@ title: "线性基笔记"
 description: "线性基的构造与性质、异或最值和第 k 小查询，以及记录元素来源的模板与牛客例题。"
 date: 2026-12-06
 type: "article"
-tags: ["ACM", "线性基", "异或", "算法"]
+tags: ["ACM"]
+cover: "/images/albums/夏日口袋/苍2.webp"
 draft: false
 ---
 

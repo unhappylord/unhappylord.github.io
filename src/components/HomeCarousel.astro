@@ -1,0 +1,124 @@
+---
+interface Item {
+  title: string;
+  href: string;
+  description?: string;
+  date?: string;
+  dateLabel?: string;
+  detail: string;
+  example?: boolean;
+  photos: string[];
+}
+interface Props {
+  items: Item[];
+  label: string;
+  href: string;
+  allLabel: string;
+  openLabel: string;
+  empty: string;
+  interval?: number;
+}
+const { items, label, href, allLabel, openLabel, empty, interval = 10000 } = Astro.props;
+const multiple = items.length > 1 || (items[0]?.photos.length ?? 0) > 1;
+---
+<home-carousel class="tg-glass tg-feature-article" data-interval={interval} role="region" aria-label={label}>
+  {items.map((item, index) => (
+    <div data-entry inert={index > 0}>
+      <a class:list={['tg-feature-cover', item.photos.length ? 'tg-feature-photo' : 'tg-landscape']}
+         href={item.href} aria-label={`${openLabel}：${item.title}`}>
+        {item.photos.map((src, photo) => (
+          <img data-src={src} src={index === 0 && photo === 0 ? src : undefined}
+               class:list={['carousel-photo', { 'is-active': photo === 0 }]} alt="" decoding="async" />
+        ))}
+        <span class="tg-tag">{label}</span>
+      </a>
+      <div class="tg-feature-body">
+        <div>
+          <div class="tg-meta">
+            {item.date && <time datetime={item.date}>{item.dateLabel}</time>}
+            <span>{item.detail}</span>{item.example && <span>写作示例</span>}
+          </div>
+          <h2><a href={item.href}>{item.title}</a></h2>
+          {item.description && <p>{item.description}</p>}
+        </div>
+        <div class="tg-feature-footer">
+          <a class="tg-text-button" href={href}>{allLabel}</a>
+          <a class="tg-text-button" href={item.href}>{openLabel}</a>
+        </div>
+      </div>
+    </div>
+  ))}
+  {!items.length && <div class="tg-feature-body"><h2>{label}</h2><p>{empty}</p><a href={href}>{allLabel}</a></div>}
+  {multiple && <div class="carousel-controls" hidden>
+    <button type="button" data-back aria-label={`${label}，上一项`}>‹</button>
+    <button type="button" data-next aria-label={`${label}，下一项`}>›</button>
+  </div>}
+</home-carousel>
+
+<script>
+  class HomeCarousel extends HTMLElement {
+    private listeners?: AbortController;
+    private timer?: number;
+
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('.carousel-controls');
+      if (!controls) return;
+      const frames = [...this.querySelectorAll<HTMLElement>('[data-entry]')].flatMap(entry => {
+        const photos = [...entry.querySelectorAll<HTMLImageElement>('img')];
+        return (photos.length ? photos : [undefined]).map(photo => ({ entry, photo }));
+      });
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const listeners = new AbortController();
+      this.listeners = listeners;
+      const options = { signal: listeners.signal };
+      let current = Math.max(0, frames.findIndex(({ entry, photo }) =>
+        !entry.inert && (!photo || photo.classList.contains('is-active'))));
+      let loading = false;
+      const paused = () => document.hidden || motion.matches || this.matches(':hover, :focus-within');
+      const schedule = () => {
+        window.clearTimeout(this.timer);
+        if (!listeners.signal.aborted && !paused()) {
+          this.timer = window.setTimeout(() => advance(1, true), Number(this.dataset.interval));
+        }
+      };
+      const advance = async (direction: number, automatic = false) => {
+        if (loading || (automatic && paused())) return;
+        loading = true;
+        try {
+          const index = (current + direction + frames.length) % frames.length;
+          const next = frames[index];
+          if (next.photo) {
+            if (!next.photo.hasAttribute('src')) next.photo.src = next.photo.dataset.src!;
+            try { await next.photo.decode(); } catch { /* Keep the entry and its links readable. */ }
+          }
+          if (listeners.signal.aborted || (automatic && paused())) return;
+          const previous = frames[current];
+          if (previous.entry !== next.entry) previous.entry.inert = true;
+          for (const photo of next.entry.querySelectorAll('.carousel-photo')) {
+            photo.classList.toggle('is-active', photo === next.photo);
+          }
+          next.entry.inert = false;
+          current = index;
+        } finally {
+          loading = false;
+          if (!listeners.signal.aborted) schedule();
+        }
+      };
+      controls.hidden = false;
+      controls.querySelector('[data-back]')?.addEventListener('click', () => advance(-1), options);
+      controls.querySelector('[data-next]')?.addEventListener('click', () => advance(1), options);
+      for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+        this.addEventListener(event, () => queueMicrotask(schedule), options);
+      }
+      document.addEventListener('visibilitychange', schedule, options);
+      motion.addEventListener('change', schedule, options);
+      schedule();
+    }
+
+    disconnectedCallback() {
+      this.listeners?.abort();
+      window.clearTimeout(this.timer);
+    }
+  }
+  if (!customElements.get('home-carousel')) customElements.define('home-carousel', HomeCarousel);
+</script>

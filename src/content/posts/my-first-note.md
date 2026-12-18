@@ -39,7 +39,7 @@ Ciallo～(∠・ω< )⌒☆ 欢迎来到「**不怡の小屋**」！
 | 2025-11    | ICPC 沈阳区域赛              | 铜牌 |
 | 2025-10    | ICPC 西安区域赛              | 铜牌 |
 
-![奖牌](/images/posts/my-first-note/奖牌.jpg)
+![奖牌](/images/posts/my-first-note/奖牌.webp)
 
 Codeforces：unhappylord
 

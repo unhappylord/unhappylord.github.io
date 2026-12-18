@@ -282,7 +282,7 @@
 #tianyi-glass-blog .tg-text-button { font-size:14px; }
 #tianyi-glass-blog .tg-feature-body h2 a { color:inherit; }
 #tianyi-glass-blog .home-latest .tg-feature-article {
-  position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end;
+  position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr);
   min-height:500px; background:#193b50; backdrop-filter:none;
 }
 #tianyi-glass-blog .home-latest .tg-feature-cover {
@@ -307,10 +307,21 @@
   color:#ffffffe6; font-size:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
 #tianyi-glass-blog .home-latest .tg-meta { color:#ffffffe0; }
-#tianyi-glass-blog .home-album .album-slide { opacity:0; transition:opacity 600ms ease-in-out; }
-#tianyi-glass-blog .home-album .album-slide.is-active { opacity:1; }
+#tianyi-glass-blog home-carousel [data-entry] {
+  grid-area:1 / 1; position:relative; display:flex; flex-direction:column; justify-content:flex-end;
+  opacity:1; transition:opacity 1s ease-in-out;
+}
+#tianyi-glass-blog home-carousel [data-entry][inert] { opacity:0; pointer-events:none; }
+#tianyi-glass-blog home-carousel .carousel-photo { opacity:0; transition:opacity 600ms ease-in-out; }
+#tianyi-glass-blog home-carousel .carousel-photo.is-active { opacity:1; }
+#tianyi-glass-blog .carousel-controls:not([hidden]) { position:absolute; top:16px; right:16px; z-index:3; display:flex; gap:5px; }
+#tianyi-glass-blog .carousel-controls button {
+  width:32px; height:32px; border:1px solid #ffffff80; border-radius:50%;
+  color:#24455e; background:#ffffffe0; font:22px/1 system-ui; cursor:pointer;
+}
 @media(prefers-reduced-motion:reduce) {
-  #tianyi-glass-blog .home-album .album-slide { transition:none; }
+  #tianyi-glass-blog home-carousel .carousel-photo,
+  #tianyi-glass-blog home-carousel [data-entry] { transition:none; }
 }
 #tianyi-glass-blog .home-latest .tg-home-right .tg-feature-article { grid-column:auto; min-height:240px; }
 @media(max-width:800px) {
