@@ -49,9 +49,11 @@ const multiple = items.length > 1 || (items[0]?.photos.length ?? 0) > 1;
     </div>
   ))}
   {!items.length && <div class="tg-feature-body"><h2>{label}</h2><p>{empty}</p><a href={href}>{allLabel}</a></div>}
-  {multiple && <div class="carousel-controls" hidden>
-    <button type="button" data-back aria-label={`${label}，上一项`}>‹</button>
-    <button type="button" data-next aria-label={`${label}，下一项`}>›</button>
+  {multiple && <div class="carousel-controls" role="group" aria-label={`切换${label}`} hidden>
+    {items.map((item, index) => (
+      <button type="button" title={item.title} aria-label={`第 ${index + 1} 项，${item.title}`}
+              aria-current={index === 0 ? 'true' : undefined}></button>
+    ))}
   </div>}
 </home-carousel>
 
@@ -63,9 +65,12 @@ const multiple = items.length > 1 || (items[0]?.photos.length ?? 0) > 1;
     connectedCallback() {
       const controls = this.querySelector<HTMLElement>('.carousel-controls');
       if (!controls) return;
-      const frames = [...this.querySelectorAll<HTMLElement>('[data-entry]')].flatMap(entry => {
+      const buttons = [...controls.querySelectorAll('button')];
+      const frames = [...this.querySelectorAll<HTMLElement>('[data-entry]')].flatMap((entry, item) => {
         const photos = [...entry.querySelectorAll<HTMLImageElement>('img')];
-        return (photos.length ? photos : [undefined]).map(photo => ({ entry, photo }));
+        return (photos.length ? photos : [undefined]).map((photo, position) => ({
+          entry, photo, item, position, count: Math.max(1, photos.length),
+        }));
       });
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const listeners = new AbortController();
@@ -73,25 +78,35 @@ const multiple = items.length > 1 || (items[0]?.photos.length ?? 0) > 1;
       const options = { signal: listeners.signal };
       let current = Math.max(0, frames.findIndex(({ entry, photo }) =>
         !entry.inert && (!photo || photo.classList.contains('is-active'))));
-      let loading = false;
+      let request = 0;
+      const updateIndicator = () => {
+        const { item, position, count } = frames[current];
+        buttons.forEach((button, index) => {
+          if (item === index) {
+            button.setAttribute('aria-current', 'true');
+            button.style.setProperty('--photo-progress', String((position + 1) / count));
+          } else {
+            button.removeAttribute('aria-current');
+          }
+        });
+      };
       const paused = () => document.hidden || motion.matches || this.matches(':hover, :focus-within');
       const schedule = () => {
         window.clearTimeout(this.timer);
         if (!listeners.signal.aborted && !paused()) {
-          this.timer = window.setTimeout(() => advance(1, true), Number(this.dataset.interval));
+          this.timer = window.setTimeout(() => showFrame((current + 1) % frames.length, true), Number(this.dataset.interval));
         }
       };
-      const advance = async (direction: number, automatic = false) => {
-        if (loading || (automatic && paused())) return;
-        loading = true;
+      const showFrame = async (index: number, automatic = false) => {
+        const pending = ++request;
+        window.clearTimeout(this.timer);
         try {
-          const index = (current + direction + frames.length) % frames.length;
           const next = frames[index];
           if (next.photo) {
             if (!next.photo.hasAttribute('src')) next.photo.src = next.photo.dataset.src!;
             try { await next.photo.decode(); } catch { /* Keep the entry and its links readable. */ }
           }
-          if (listeners.signal.aborted || (automatic && paused())) return;
+          if (pending !== request || listeners.signal.aborted || (automatic && paused())) return;
           const previous = frames[current];
           if (previous.entry !== next.entry) previous.entry.inert = true;
           for (const photo of next.entry.querySelectorAll('.carousel-photo')) {
@@ -99,14 +114,21 @@ const multiple = items.length > 1 || (items[0]?.photos.length ?? 0) > 1;
           }
           next.entry.inert = false;
           current = index;
+          updateIndicator();
         } finally {
-          loading = false;
-          if (!listeners.signal.aborted) schedule();
+          if (pending === request && !listeners.signal.aborted) schedule();
         }
       };
+      buttons.forEach((button, item) => {
+        const first = frames.findIndex(frame => frame.item === item);
+        button.addEventListener('click', () => {
+          const frame = frames[current];
+          const offset = frame.item === item ? (frame.position + 1) % frame.count : 0;
+          void showFrame(first + offset);
+        }, options);
+      });
+      updateIndicator();
       controls.hidden = false;
-      controls.querySelector('[data-back]')?.addEventListener('click', () => advance(-1), options);
-      controls.querySelector('[data-next]')?.addEventListener('click', () => advance(1), options);
       for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
         this.addEventListener(event, () => queueMicrotask(schedule), options);
       }

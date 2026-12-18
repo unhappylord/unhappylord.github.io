@@ -314,12 +314,32 @@
 #tianyi-glass-blog home-carousel [data-entry][inert] { opacity:0; pointer-events:none; }
 #tianyi-glass-blog home-carousel .carousel-photo { opacity:0; transition:opacity 600ms ease-in-out; }
 #tianyi-glass-blog home-carousel .carousel-photo.is-active { opacity:1; }
-#tianyi-glass-blog .carousel-controls:not([hidden]) { position:absolute; top:16px; right:16px; z-index:3; display:flex; gap:5px; }
+#tianyi-glass-blog home-carousel:has(.carousel-controls:not([hidden])) .tg-feature-body { padding-bottom:36px; }
+#tianyi-glass-blog .carousel-controls:not([hidden]) {
+  position:absolute; bottom:3px; left:50%; transform:translateX(-50%); z-index:3;
+  display:flex; align-items:center; gap:2px;
+}
 #tianyi-glass-blog .carousel-controls button {
-  width:32px; height:32px; border:1px solid #ffffff80; border-radius:50%;
-  color:#24455e; background:#ffffffe0; font:22px/1 system-ui; cursor:pointer;
+  position:relative; width:28px; height:28px; border:0; padding:0; border-radius:6px;
+  background:transparent; cursor:pointer; transition:width 260ms ease;
+}
+#tianyi-glass-blog .carousel-controls button[aria-current] { width:48px; }
+#tianyi-glass-blog .carousel-controls button::before,
+#tianyi-glass-blog .carousel-controls button::after {
+  content:""; position:absolute; inset:calc(50% - 2px) 3px auto; height:4px; border-radius:4px;
+}
+#tianyi-glass-blog .carousel-controls button::before { background:#ffffff75; box-shadow:0 1px 3px #16345066; }
+#tianyi-glass-blog .carousel-controls button::after {
+  background:#dcf6ff; transform:scaleX(0); transform-origin:left; transition:transform 260ms ease;
+}
+#tianyi-glass-blog .carousel-controls button[aria-current]::after { transform:scaleX(var(--photo-progress,1)); }
+#tianyi-glass-blog .carousel-controls button:hover::before { background:#ffffffb0; }
+#tianyi-glass-blog .carousel-controls button:focus-visible {
+  outline:2px solid #dcf6ff; outline-offset:-2px;
 }
 @media(prefers-reduced-motion:reduce) {
+  #tianyi-glass-blog .carousel-controls button,
+  #tianyi-glass-blog .carousel-controls button::after,
   #tianyi-glass-blog home-carousel .carousel-photo,
   #tianyi-glass-blog home-carousel [data-entry] { transition:none; }
 }
