@@ -1,0 +1,21 @@
+---
+import { music } from '../lib/music';
+import MusicControls from './MusicControls.astro';
+---
+<section class="tg-glass music-card" aria-label="音乐播放器" data-music-card>
+  <div class="music-lyrics">
+    <div class="music-lyric-window" data-lyric-window tabindex="0" aria-label="歌词">
+      <div data-lyrics><p class="music-lyric-empty">歌词待添加</p></div>
+    </div>
+  </div>
+  <div class="music-deck">
+    <div class="music-record" aria-hidden="true"><img src={music.cover} alt="" /></div>
+    <h2>{music.title}</h2>
+    <p class="music-artist">{music.artist}</p>
+    <MusicControls />
+    <label class="music-seek-label"><span class="sr-only">播放进度</span>
+      <input data-music-seek type="range" min="0" max="100" step="0.1" value="0" disabled aria-valuetext="尚未播放" />
+    </label>
+    <div class="music-time"><span data-music-time>0:00 / --:--</span></div>
+  </div>
+</section>

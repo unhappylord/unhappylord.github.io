@@ -1,0 +1,85 @@
+#tianyi-glass-blog .music-card {
+  grid-column:span 5; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(140px,1fr);
+  gap:20px; padding:24px; min-height:290px; background:linear-gradient(135deg,#ffffffe0,#e3f5ffcc);
+}
+#tianyi-glass-blog .music-lyrics { min-width:0; align-self:center; }
+#tianyi-glass-blog .music-lyric-window {
+  position:relative; height:208px; overflow:auto; scrollbar-width:thin; scrollbar-color:#b3d9ee transparent;
+  mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
+}
+#tianyi-glass-blog [data-lyrics] { padding:55px 0; }
+#tianyi-glass-blog [data-lyrics] p {
+  color:#7997aa; font-size:13px; line-height:1.85; margin:12px 0;
+}
+#tianyi-glass-blog [data-lyrics] .is-current { color:#287baf; font-size:20px; font-weight:600; }
+#tianyi-glass-blog [data-lyrics] .music-lyric-empty { margin:28px 0; color:#7997aa; }
+#tianyi-glass-blog .music-deck {
+  min-width:0; border-left:1px solid #b8dced88; padding-left:20px; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; text-align:center;
+}
+#tianyi-glass-blog .music-record {
+  width:72px; height:72px; border-radius:50%; display:grid; place-items:center;
+  background:repeating-radial-gradient(circle,#456a82 0 2px,#3b6078 3px 4px);
+  border:5px solid #f5fbff; box-shadow:0 4px 16px #40738c20; margin-bottom:12px;
+}
+#tianyi-glass-blog .music-record img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+#tianyi-glass-blog .music-record { animation:music-spin 14s linear infinite; animation-play-state:paused; }
+#tianyi-glass-blog .music-card[data-playing="true"] .music-record,
+#tianyi-glass-blog [data-music-player][data-playing="true"] .music-record { animation-play-state:running; }
+#tianyi-glass-blog .music-deck h2 { font-size:17px; line-height:1.5; color:#2d5870; margin:0; }
+#tianyi-glass-blog .music-artist { color:#7696a9; font-size:12px; margin:4px 0 12px; }
+#tianyi-glass-blog .music-controls { display:flex; align-items:center; justify-content:center; gap:4px; }
+#tianyi-glass-blog .music-controls button {
+  display:grid; place-items:center; width:30px; height:34px; padding:0; border:0;
+  background:transparent; color:#508eaf; cursor:pointer; border-radius:50%;
+}
+#tianyi-glass-blog .music-controls .music-play {
+  width:38px; height:38px; border:1px solid #b9deef; background:#ffffffc9; color:#35799f;
+}
+#tianyi-glass-blog .music-play:hover { background:#e1f5ff; }
+#tianyi-glass-blog .music-skip:hover { background:#c9eaff66; }
+#tianyi-glass-blog .music-icon-pause,
+#tianyi-glass-blog .music-icon-loading { display:none; }
+#tianyi-glass-blog [data-music-toggle][aria-pressed="true"] .music-icon-play { display:none; }
+#tianyi-glass-blog [data-music-toggle][aria-pressed="true"] .music-icon-pause { display:block; }
+#tianyi-glass-blog [data-music-toggle][data-loading="true"] svg { display:none; }
+#tianyi-glass-blog [data-music-toggle][data-loading="true"] .music-icon-loading {
+  display:block; width:14px; height:14px; border:2px solid #b9deef; border-top-color:#35799f;
+  border-radius:50%; animation:music-spin 1s linear infinite;
+}
+#tianyi-glass-blog .music-seek-label { width:100%; margin-top:8px; }
+#tianyi-glass-blog [data-music-seek] {
+  appearance:none; width:100%; height:16px; margin:0; background:transparent; cursor:pointer;
+}
+#tianyi-glass-blog [data-music-seek]::-webkit-slider-runnable-track { height:3px; background:#bdddea; border-radius:4px; }
+#tianyi-glass-blog [data-music-seek]::-webkit-slider-thumb {
+  appearance:none; width:10px; height:10px; border-radius:50%; background:#6dbde6; margin-top:-3.5px;
+}
+#tianyi-glass-blog [data-music-seek]::-moz-range-track { height:3px; background:#bdddea; border-radius:4px; }
+#tianyi-glass-blog [data-music-seek]::-moz-range-thumb { width:10px; height:10px; border:0; border-radius:50%; background:#6dbde6; }
+#tianyi-glass-blog .music-time { width:100%; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-size:10px; color:#698b9f; }
+#tianyi-glass-blog .music-float {
+  position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); right:24px; z-index:30;
+  display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:10px;
+  width:340px; max-width:calc(100vw - 32px); padding:12px; border-radius:20px;
+  border:1px solid #fff; background:#edf9fff0; color:#3b87b2;
+  box-shadow:0 4px 20px #38769b30; backdrop-filter:blur(12px);
+}
+#tianyi-glass-blog .music-float-cover { width:44px; height:44px; margin:0; border-width:3px; }
+#tianyi-glass-blog .music-float-cover img { width:32px; height:32px; }
+#tianyi-glass-blog .music-float-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+#tianyi-glass-blog .music-float-info strong { font-size:13px; font-weight:600; color:#2d5870; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#tianyi-glass-blog .music-float-info > span { font-size:11px; color:#7696a9; }
+#tianyi-glass-blog .music-error:not([hidden]) { grid-column:1 / -1; font-size:11px; color:#9e5862; }
+#tianyi-glass-blog .music-controls button:focus-visible { outline:2px solid #479ecd; outline-offset:3px; }
+#tianyi-glass-blog .music-controls button:disabled { cursor:wait; }
+@keyframes music-spin { to { transform:rotate(360deg); } }
+@media(max-width:600px) {
+  #tianyi-glass-blog .music-card { margin-top:16px; padding:20px; gap:16px; }
+  #tianyi-glass-blog .music-deck { padding-left:16px; }
+  #tianyi-glass-blog .music-float { right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #tianyi-glass-blog .music-record { animation:none; }
+  #tianyi-glass-blog [data-lyrics] p { transition:none; }
+}

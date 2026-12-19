@@ -2,9 +2,11 @@
 import { site, navigation } from '../config';
 import Icon from '../components/Icon.astro';
 import BackgroundSlideshow from '../components/BackgroundSlideshow.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/theme.css';
 import '../styles/global.css';
+import '../styles/music.css';
 interface Props { title?: string; description?: string; article?: boolean; activeSection?: string; }
 const { title, description = site.description, article = false, activeSection = Astro.url.pathname } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
@@ -31,6 +33,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta property="og:image" content={new URL('/social.svg', site.url)} />
   </head>
   <body id="tianyi-glass-blog">
+    <MusicPlayer />
     <a href="#main" class="skip-link">跳到主要内容</a>
     <div class="tg-stage">
     <BackgroundSlideshow /><div class="tg-tint" aria-hidden="true"></div>

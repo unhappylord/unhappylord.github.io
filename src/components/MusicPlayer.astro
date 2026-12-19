@@ -1,0 +1,199 @@
+---
+import { music } from '../lib/music';
+import MusicControls from './MusicControls.astro';
+---
+<div transition:persist="blog-music" data-music-player>
+  <audio data-blog-audio src={music.src} preload="none" loop></audio>
+  <aside class="music-float" aria-label="悬浮音乐播放器">
+    <div class="music-record music-float-cover"><img src={music.cover} alt="歌曲封面" /></div>
+    <div class="music-float-info"><strong>{music.title}</strong><span>{music.artist}</span></div>
+    <MusicControls />
+    <p class="music-error" data-music-error role="status" hidden></p>
+  </aside>
+</div>
+<script>
+  import { music } from '../lib/music';
+
+  const audio = document.querySelector<HTMLAudioElement>('[data-blog-audio]')!;
+  let lyrics: { time: number; text: string }[] = [];
+  let lyricStatus = music.lyrics ? '歌词加载中…' : '歌词待添加';
+  let error = '';
+  let pending = false;
+  let fadingOut = false;
+  let fadeTimer: number | undefined;
+  let activeLine = -1;
+  let lyricRoot: HTMLElement | null = null;
+  let lyricFrame: number | undefined;
+
+  function cancelFade() {
+    window.clearInterval(fadeTimer);
+    fadeTimer = undefined;
+  }
+
+  function fadeVolume(target: number, complete = () => {}) {
+    cancelFade();
+    const initial = audio.volume;
+    const started = performance.now();
+    fadeTimer = window.setInterval(() => {
+      const progress = Math.min(1, (performance.now() - started) / 800);
+      const eased = progress * progress * (3 - 2 * progress);
+      audio.volume = initial + (target - initial) * eased;
+      if (progress === 1) {
+        cancelFade();
+        complete();
+      }
+    }, 20);
+  }
+
+  const formatTime = (time: number) => {
+    const seconds = Math.floor(Number.isFinite(time) ? time : 0);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  };
+
+  function renderLyrics() {
+    lyricRoot = document.querySelector('[data-lyrics]');
+    activeLine = -1;
+    if (!lyricRoot) return;
+    const lines = lyrics.length ? lyrics.map(line => line.text) : [lyricStatus];
+    lyricRoot.replaceChildren(...lines.map(text => {
+      const p = document.createElement('p');
+      p.textContent = text || '♪';
+      if (!lyrics.length) p.className = 'music-lyric-empty';
+      return p;
+    }));
+  }
+
+  function sync() {
+    const playing = !audio.paused && !fadingOut;
+    document.querySelectorAll<HTMLElement>('[data-music-card], [data-music-player]').forEach(el => {
+      el.dataset.playing = String(playing);
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-music-toggle]').forEach(button => {
+      const label = pending ? '正在加载音乐' : playing ? '暂停音乐' : '播放音乐';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', String(playing));
+      button.title = label;
+      button.disabled = pending;
+      button.dataset.loading = String(pending);
+    });
+    const duration = audio.duration;
+    const position = audio.currentTime;
+    const seek = document.querySelector<HTMLInputElement>('[data-music-seek]');
+    if (seek) {
+      seek.disabled = !Number.isFinite(duration) || duration <= 0;
+      seek.value = String(seek.disabled ? 0 : position / duration * 100);
+      seek.setAttribute('aria-valuetext', `${formatTime(position)}，共 ${formatTime(duration)}`);
+    }
+    const time = document.querySelector('[data-music-time]');
+    if (time) time.textContent = `${formatTime(position)} / ${Number.isFinite(duration) ? formatTime(duration) : '--:--'}`;
+    document.querySelectorAll<HTMLButtonElement>('[data-music-skip]').forEach(button => { button.disabled = pending; });
+    const message = document.querySelector<HTMLElement>('[data-music-error]');
+    if (message) { message.textContent = error; message.hidden = !error; }
+    syncLyrics();
+  }
+
+  function syncLyrics() {
+    const position = audio.currentTime;
+    let line = -1;
+    for (let i = 0; i < lyrics.length && lyrics[i].time <= position; i++) line = i;
+    if (line !== activeLine && lyricRoot) {
+      activeLine = line;
+      [...lyricRoot.children].forEach((p, index) => p.classList.toggle('is-current', index === line));
+      const target = lyricRoot.children[line] as HTMLElement | undefined;
+      const window = document.querySelector<HTMLElement>('[data-lyric-window]');
+      if (target && window) {
+        window.scrollTo({ top: target.offsetTop - window.clientHeight / 2 + target.clientHeight / 2,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+    }
+  }
+
+  function followLyrics() {
+    window.cancelAnimationFrame(lyricFrame ?? 0);
+    syncLyrics();
+    if (audio.paused || document.hidden || !lyricRoot) return;
+    lyricFrame = window.requestAnimationFrame(followLyrics);
+  }
+
+  document.addEventListener('click', async event => {
+    if (!(event.target instanceof Element) || pending) return;
+    const toggle = event.target.closest('[data-music-toggle]');
+    const skip = event.target.closest('[data-music-skip]');
+    if (!toggle && !skip) return;
+    if (toggle && !audio.paused && !fadingOut) {
+      fadingOut = true;
+      sync();
+      fadeVolume(0, () => audio.pause());
+      return;
+    }
+    pending = true;
+    fadingOut = false;
+    error = '';
+    sync();
+    const startPlayback = async () => {
+      cancelFade();
+      // 当前只有一首歌，前后切换都会回到这首歌的开头。
+      if (skip) audio.currentTime = 0;
+      if (audio.paused || skip) audio.volume = 0;
+      try {
+        await audio.play();
+        fadeVolume(1);
+      } catch {
+        error = '播放失败，请检查网络后重试';
+      } finally {
+        pending = false;
+        sync();
+      }
+    };
+    if (skip && !audio.paused) {
+      fadeVolume(0, () => { void startPlayback(); });
+    } else {
+      await startPlayback();
+    }
+  });
+  document.addEventListener('input', event => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement && target.matches('[data-music-seek]') && Number.isFinite(audio.duration)) {
+      audio.currentTime = Number(target.value) / 100 * audio.duration;
+      sync();
+    }
+  });
+  for (const name of ['timeupdate', 'loadedmetadata', 'durationchange', 'seeking', 'seeked']) audio.addEventListener(name, sync);
+  audio.addEventListener('play', () => { sync(); followLyrics(); });
+  audio.addEventListener('pause', () => { cancelFade(); pending = false; fadingOut = false; sync(); followLyrics(); });
+  audio.addEventListener('error', () => {
+    cancelFade();
+    pending = false;
+    fadingOut = false;
+    error = '音乐加载失败，请稍后重试';
+    sync();
+  });
+  document.addEventListener('astro:before-swap', () => {
+    window.cancelAnimationFrame(lyricFrame ?? 0);
+    lyricRoot = null;
+  });
+  document.addEventListener('visibilitychange', followLyrics);
+  document.addEventListener('astro:page-load', () => { renderLyrics(); sync(); followLyrics(); });
+  renderLyrics();
+  sync();
+
+  if (music.lyrics) {
+    fetch(music.lyrics).then(response => {
+      if (!response.ok) throw new Error('Lyrics unavailable');
+      return response.text();
+    }).then(text => {
+      const offset = Number(text.match(/\[offset:([+-]?\d+)\]/i)?.[1] || 0) / 1000;
+      lyrics = text.split(/\r?\n/).flatMap(line => {
+        const content = line.replace(/\[[^\]]*\]/g, '').trim();
+        return [...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)].map(match => ({
+          time: Number(match[1]) * 60 + Number(match[2]) - offset,
+          text: content,
+        }));
+      }).sort((a, b) => a.time - b.time);
+      lyricStatus = '暂无可显示的歌词';
+      renderLyrics();
+      sync();
+      followLyrics();
+    }).catch(() => { lyricStatus = '歌词暂时无法加载'; renderLyrics(); });
+  }
+</script>

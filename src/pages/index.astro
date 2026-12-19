@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Avatar from '../components/Avatar.astro';
 import HomeCarousel from '../components/HomeCarousel.astro';
+import MusicCard from '../components/MusicCard.astro';
 import { getPosts, isShuoshuo, formatDate, postUrl, readingTime, type Post } from '../lib/posts';
 import { albums, themeImages } from '../config';
 
@@ -47,9 +48,9 @@ const shuoshuo = posts.filter(isShuoshuo).slice(0, limit).map(postCard);
               <div class="tg-profile-top"><Avatar/><div><span class="tg-kicker">WELCOME TO MY LITTLE WORLD</span><h1>不怡大人</h1><p>我是不怡大人，也可以叫我不怡喵。<br>不怡喵~世界第一可爱☆</p></div></div>
               <div class="tg-profile-bottom"><div class="tg-tags"><span class="tg-tag">ACM</span><span class="tg-tag">洛天依</span><span class="tg-tag">游戏</span><span class="tg-tag">动漫</span></div><a class="tg-text-button cursor-interaction" href="/about/">多了解我一点</a></div>
             </section>
-            <section class="tg-glass tg-theme-art" aria-label="洛天依蓝白主题装饰"><div class="tg-theme-copy"><span class="tg-kicker">LUO TIANYI</span><h2>华风夏韵，洛水天依</h2><span class="tg-caption">愿歌声与热爱，始终相伴。</span></div>{themeImages.themeArt ? <img class="theme-portrait" src={themeImages.themeArt} alt="洛天依主题插画"/> : <div class="tg-disc" aria-hidden="true"></div>}</section>
+            <MusicCard />
           </div>
-          <div class="tg-welcome-line"><span><Icon name="star" size={16}/>世间美好转瞬即逝，唯有回忆永远璀璨。</span><span>LEARNING · CREATING · LIVING</span></div>
+          <div class="tg-welcome-line"><span><Icon name="star" size={16}/>世间美好转瞬即逝，唯有回忆永远璀璨。</span><span></span></div>
           <div class="tg-grid home-latest">
             <HomeCarousel label="最新相册" items={recentAlbums} interval={5000} href="/album/" allLabel="全部相册" openLabel="查看照片" empty="还没有相册。" />
             <div class="tg-home-right">
