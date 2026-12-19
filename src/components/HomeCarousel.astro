@@ -5,7 +5,7 @@ interface Item {
   description?: string;
   date?: string;
   dateLabel?: string;
-  detail: string;
+  detail?: string;
   example?: boolean;
   photos: string[];
 }
@@ -36,7 +36,7 @@ const multiple = items.length > 1 || (items[0]?.photos.length ?? 0) > 1;
         <div>
           <div class="tg-meta">
             {item.date && <time datetime={item.date}>{item.dateLabel}</time>}
-            <span>{item.detail}</span>{item.example && <span>写作示例</span>}
+            {item.detail && <span>{item.detail}</span>}{item.example && <span>写作示例</span>}
           </div>
           <h2><a href={item.href}>{item.title}</a></h2>
           {item.description && <p>{item.description}</p>}

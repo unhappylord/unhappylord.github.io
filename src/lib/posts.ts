@@ -13,7 +13,6 @@ export const postSection = (post: Post) => isShuoshuo(post) ? { label: '说说',
 export const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Shanghai',
 }).format(date).replaceAll('/', '.');
-export const readingTime = (body: string = '') => Math.max(1, Math.ceil(body.replace(/\s/g, '').length / 400));
 export const escapeXml = (value: string) => value.replace(/[<>&"']/g, (char) => ({
   '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
 }[char]!));

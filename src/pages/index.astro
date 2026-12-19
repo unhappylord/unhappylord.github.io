@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import Avatar from '../components/Avatar.astro';
 import HomeCarousel from '../components/HomeCarousel.astro';
 import MusicCard from '../components/MusicCard.astro';
-import { getPosts, isShuoshuo, formatDate, postUrl, readingTime, type Post } from '../lib/posts';
+import { getPosts, isShuoshuo, formatDate, postUrl, type Post } from '../lib/posts';
 import { albums, themeImages } from '../config';
 
 const limit = 5;
@@ -34,7 +34,6 @@ function postCard(post: Post) {
     description: post.data.description,
     date: post.data.date.toISOString(),
     dateLabel: formatDate(post.data.date),
-    detail: `${readingTime(post.body)} 分钟阅读`,
     example: post.data.example,
     photos: cover ? [cover] : [],
   };
