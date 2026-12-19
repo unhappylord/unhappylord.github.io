@@ -1,6 +1,6 @@
 # 不怡の小屋
 
-学习笔记与生活记录。使用 Astro 和 Markdown 构建，网站地址为 https://blog.unhappylord.cn/ ，通过 GitHub Pages 托管。
+不怡大人的个人博客网站，使用 Astro 和 Markdown 构建，网站地址为 https://blog.unhappylord.cn/ ，通过 GitHub Pages 托管。
 
 ## 本地预览
 
@@ -89,7 +89,7 @@ title: "我的第一篇文章"
 description: "一句话简介。"
 date: 2026-12-04
 type: "article"
-tags: ["学习", "笔记"]
+tags: []
 draft: true
 ---
 ```
