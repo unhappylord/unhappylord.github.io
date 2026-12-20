@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="console-token" content="__CONSOLE_TOKEN__">
+  <title>不怡の小屋 · 管理台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><img src="/media?path=/images/site/avatar.jpg" alt=""><span>不怡の小屋<small>本地管理台</small></span></a>
+    <nav aria-label="管理导航">
+      <button data-tab="overview"><span>⌂</span>总览</button>
+      <button data-tab="posts"><span>✎</span>文章与说说</button>
+      <button data-tab="albums"><span>▧</span>相册</button>
+      <button data-tab="media"><span>▦</span>素材库</button>
+      <button data-tab="music"><span>♫</span>音乐与歌词</button>
+      <button data-tab="publish"><span>↥</span>检查与发布</button>
+    </nav>
+    <div class="sidebar-bottom"><a href="https://blog.unhappylord.cn/" target="_blank" rel="noopener">打开线上小屋 ↗</a><small>保存到本地，预览后发布</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><p class="eyebrow">LITTLE HOME</p><h1 id="page-title">总览</h1></div><div class="actions"><button id="refresh" class="quiet">刷新数据</button><button id="preview" class="secondary">本地预览 ↗</button></div></header>
+    <div id="notice" role="status" hidden></div>
+    <section id="content" aria-label="管理内容"><p>正在读取小屋…</p></section>
+  </main>
+  <dialog id="new-post-dialog">
+    <form id="new-post-form">
+      <h2>写点新的</h2>
+      <label>标题<input name="title" required placeholder="记录今天的想法"></label>
+      <label>文件名<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="my-new-note"><small>小写英文、数字、短横线</small></label>
+      <label>发布到<select name="type"><option value="article">归档</option><option value="shuoshuo">说说</option></select></label>
+      <div class="actions"><button type="button" class="quiet" id="cancel-new-post">取消</button><button type="submit" class="primary">创建草稿</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
