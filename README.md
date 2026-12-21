@@ -13,8 +13,6 @@
 - 本地预览会使用或启动 `127.0.0.1:4321`。控制台退出时会关闭它启动的预览进程，已有外部预览由原终端管理。
 - 检查与发布可查看修改清单、运行检查和构建。填写说明并勾选确认后，上传操作会检查、构建、提交当前全部修改并推送到当前分支的 `origin`，随后在 GitHub Actions 查看部署结果。
 
-控制台只监听本机地址，管理页面和脚本保存在 `scripts/console`，不生成到博客的公开网页中。已有文件在控制台覆盖保存前会备份到 Git 忽略的 `.qa/console-backups/`。文件在外部编辑器发生变化时，需要重新载入后再保存。
-
 ## 本地预览
 
 安装 Node.js 24 LTS 后，在项目目录运行：
@@ -34,6 +32,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
+<!--
 ## 发布到 GitHub Pages
 
 1. 在 GitHub 的 `unhappylord` 账号下创建公开仓库 `unhappylord.github.io`。
@@ -60,8 +59,9 @@ npm.cmd run preview
 - 更换域名时，同步修改 `astro.config.mjs`、`src/config.ts`、`public/robots.txt` 和 `public/social.svg`，部署后检查首页、文章、RSS 与站点地图。
 
 此项目使用 GitHub Actions 部署，域名绑定以仓库 Pages 设置为准，不需要额外创建 `CNAME` 文件。GitHub 仓库名和个人主页链接保留原值；网站地址、搜索引擎规范链接、RSS、站点地图和分享图使用 `blog.unhappylord.cn`。博客只使用 `blog` 这条业务解析记录；根域名和 `www` 的业务解析按今后的实际用途配置。
+-->
 
-## 更新内容提交上传
+## 本地更新内容提交上传
 
 在项目目录打开powershell，依次执行：
 
@@ -89,6 +89,8 @@ git push origin main
 ```
 
 ## 写一篇新文章
+
+如果需要再本地创新文章，可以用：
 
 ```powershell
 npm.cmd run new:post -- my-first-note "我的第一篇文章" article ACM 算法
@@ -132,6 +134,27 @@ public/images/
 
 相册可直接引用文章目录里的图片。仅用于相册的新照片，可以放在 `public/images/albums/相册名/`。图片需要自行提供，建议上传前压缩。
 
+## 新建一个相册
+
+相册集在 `src/config.ts` 的 `albums` 数组中维护。复制一个相册对象，就能增加一个相册集，下面的对象需要填入该数组中。
+
+图片需要在控制台压缩到 `public/images/albums/my-album-name/` 下。然后再到 `config.ts` 中添加指定图片。
+
+```ts
+{
+  slug: 'my-trip',
+  title: '旅行相册',
+  description: '旅行中留下的照片。',
+  cover: '/images/albums/my-trip/cover.jpg',
+  photos: [
+    { src: '/images/albums/my-trip/1.jpg', caption: '第一张照片的图注' },
+    { src: '/images/albums/my-trip/2.jpg', caption: '第二张照片的图注' },
+  ],
+},
+```
+
+`slug` 使用不重复的小写英文、数字和短横线，对应相册网址 `/album/my-trip/`。`cover` 可省略，默认取第一张照片作为封面。`photos` 中可以继续追加照片，按数组顺序展示。`caption` 是可选的图片替代文本，照片数量自动统计。相册列表采用叠放照片封面，支持按名称和描述搜索。照片页按配置顺序从左到右排列，点击图片打开大图预览，可用前后按钮或键盘左右键切换，按 Esc 关闭，预览中也可打开原图。相册可填写 `date: '2026-12-18'` 这样的发布日期，首页按日期选择最新相册。未填写日期的相册按配置顺序排列，全部未填写时取第一本。
+
 ## 修改样式和网站信息
 
 | 修改内容                       | 文件                            |
@@ -155,26 +178,9 @@ public/images/
 
 这是静态网站，写作入口在源码或 GitHub 网页中。评论和在线编辑后台尚未启用。
 
-## 蓝白毛玻璃主题
+## 主题
 
-顶部副标题为 `UNHAPPYLORD · LITTLE HOME`。导航依次为首页、项目、归档、说说、相册、关于和 GitHub 项目图标。归档网址为 `/archive/`，说说网址为 `/shuoshuo/`。相册网址为 `/album/`，点击相册封面进入该相册的照片页。旧 `/articles/` 和 `/life/` 页面已移除，文章详情仍沿用 `/posts/文件名/`。
-
-相册集在 `src/config.ts` 的 `albums` 数组中维护。复制一个相册对象，就能增加一个相册集。下面的对象需要填入该数组中，图片提前放到 `public/images/albums/my-trip/` 下。
-
-```ts
-{
-  slug: 'my-trip',
-  title: '旅行相册',
-  description: '旅行中留下的照片。',
-  cover: '/images/albums/my-trip/cover.jpg',
-  photos: [
-    { src: '/images/albums/my-trip/1.jpg', caption: '第一张照片的图注' },
-    { src: '/images/albums/my-trip/2.jpg', caption: '第二张照片的图注' },
-  ],
-},
-```
-
-`slug` 使用不重复的小写英文、数字和短横线，对应相册网址 `/album/my-trip/`。`cover` 可省略，默认取第一张照片作为封面。`photos` 中可以继续追加照片，按数组顺序展示。`caption` 是可选的图片替代文本，照片数量自动统计。相册列表采用叠放照片封面，支持按名称和描述搜索。照片页按配置顺序从左到右排列，点击图片打开大图预览，可用前后按钮或键盘左右键切换，按 Esc 关闭，预览中也可打开原图。相册可填写 `date: '2026-12-18'` 这样的发布日期，首页按日期选择最新相册。未填写日期的相册按配置顺序排列，全部未填写时取第一本。
+导航依次为首页、项目、归档、说说、相册、关于和 GitHub 项目图标。归档网址为 `/archive/`，说说网址为 `/shuoshuo/`。相册网址为 `/album/`，点击相册封面进入该相册的照片页。文章详情沿用 `/posts/文件名/`。
 
 - 首页下方左侧展示最新相册，右侧上下展示最新文章、最新说说。相册封面每 5 秒轮播当前相册集内的照片，下方展示相册名称、简介、照片数量和入口，填写发布日期后也会显示日期。文章和说说各自按发布日期取最新一篇，草稿和未来日期内容不会展示。归档和说说使用卡片网格，电脑端每行三篇，平板端两篇，手机端一篇，按时间倒序排列。
 - 项目页内容在 `src/pages/projects.astro` 中修改；顶部 `projectImage` 留空时文字铺满整行，填写 `/images/project.jpg` 等图片路径后使用左文右图布局，手机端改为上下排列。图片放在 `public/images/` 下。
