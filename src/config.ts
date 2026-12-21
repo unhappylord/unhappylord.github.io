@@ -32,6 +32,69 @@ export interface Album {
 // date 可选，填写相册发布日期 YYYY-MM-DD，供首页选择最新相册。
 export const albums: Album[] = [
   {
+    "slug": "GINKA",
+    "title": "GINKA",
+    "date": "2026-12-20",
+    "description": "",
+    "cover": "/images/albums/GINKA/2.webp",
+    "photos": [
+      {
+        "src": "/images/albums/GINKA/2.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/1.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/3.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/4.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/5.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/6.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/7.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/8.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/9.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/10.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/11.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/12.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/13.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/14.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/15.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/16.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/17.webp"
+      },
+      {
+        "src": "/images/albums/GINKA/18.webp"
+      }
+    ]
+  },
+  {
     "slug": "aokana",
     "title": "苍之彼方的四重奏",
     "date": "2026-12-19",
@@ -808,69 +871,6 @@ export const albums: Album[] = [
       },
       {
         "src": "/images/albums/星之终途/文案1.png"
-      }
-    ]
-  },
-  {
-    "slug": "GINKA",
-    "title": "GINKA",
-    "date": "2026-12-20",
-    "description": "",
-    "cover": "/images/albums/GINKA/2.webp",
-    "photos": [
-      {
-        "src": "/images/albums/GINKA/2.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/1.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/3.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/4.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/5.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/6.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/7.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/8.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/9.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/10.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/11.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/12.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/13.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/14.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/15.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/16.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/17.webp"
-      },
-      {
-        "src": "/images/albums/GINKA/18.webp"
       }
     ]
   }

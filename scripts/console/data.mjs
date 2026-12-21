@@ -112,6 +112,12 @@ export async function saveConfig(kind, value, expected) {
       publicUrl(album.cover || '');
       for (const photo of album.photos) publicUrl(photo.src);
     }
+    // A console creation adds one slug and keeps every existing album.
+    if (value.length === document.value.length + 1 && document.value.every(album => slugs.has(album.slug))) {
+      const existing = new Set(document.value.map(album => album.slug));
+      const addedIndex = value.findIndex(album => !existing.has(album.slug));
+      if (addedIndex > 0) value.unshift(value.splice(addedIndex, 1)[0]);
+    }
   } else {
     ensure(typeof value.title === 'string' && value.title.trim(), '请填写歌曲名称');
     ensure(typeof value.artist === 'string', '请填写歌手');

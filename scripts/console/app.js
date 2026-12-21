@@ -146,8 +146,8 @@ async function showAlbums() {
       <h3>${escapeHtml(album.title)}</h3><small>${album.photos.length} 张照片 · ${escapeHtml(album.date || '未设置日期')}</small></button>`).join('')}</div>`;
   listen('[data-album]', 'click', (_, button) => editAlbum(Number(button.dataset.album)));
   listen('#new-album', 'click', () => {
-    albums.value.push({ slug: '', title: '', date: state.today, description: '', cover: '', photos: [] });
-    editAlbum(albums.value.length - 1);
+    albums.value.unshift({ slug: '', title: '', date: state.today, description: '', cover: '', photos: [] });
+    editAlbum(0);
     dirty = true;
   });
 }
